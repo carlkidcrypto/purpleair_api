@@ -31,6 +31,7 @@ jobs:
       target: testpypi
       environment-name: build_and_publish_to_test_pypi
       build-mode: cibuildwheel
+      cibuildwheel-version: '4.3.5'
       package-subdir: python
       matrix-json: >-
         [{"os":"ubuntu-latest","arch":"x86_64","cibw-build":"cp311-* cp312-* cp313-* cp314-*"},
