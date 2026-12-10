@@ -16,7 +16,7 @@
     "access": "public"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=22.0.0"
   },
   "main": "index.js",
   "files": [
@@ -51,6 +51,7 @@
     "node-gyp": "^13.2.0"
   },
   "overrides": {
-    "minimatch": "^11.0.5"
+    "glob": "^14.0.6",
+    "minimatch": "^11.0.8"
   }
 }
