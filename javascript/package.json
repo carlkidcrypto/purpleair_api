@@ -1,6 +1,6 @@
 {
   "name": "purpleair-api",
-  "version": "2026.11.26",
+  "version": "2026.12.10-beta.0",
   "description": "PurpleAir API Node.js bindings with C++ backend",
   "author": "carlkidcrypto",
   "license": "MIT",
