@@ -48,7 +48,7 @@
   "devDependencies": {
     "jest": "^30.5.2",
     "jest-junit": "^17.0.0",
-    "node-gyp": "^11.5.0"
+    "node-gyp": "^13.2.0"
   },
   "overrides": {
     "minimatch": "^11.0.5"
