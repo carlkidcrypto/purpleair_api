@@ -1,7 +1,44 @@
-Last Updated: 2026-11-27 05:25:51 UTC
+Last Updated: 2026-12-10 21:48:23 UTC
 
 # Changelog
 
+<a name="v2026.12.10b0"></a>
+## [v2026.12.10b0](https://github.com/carlkidcrypto/purpleair_api/compare/v2026.11.26...v2026.12.10b0) (2026-12-10)
+
+### Changes
+
+#### Bug Fixes
+
+- fix(security): resolve 23 npm Dependabot alerts in javascript/ (tar, glob, minimatch) ([#567](https://github.com/carlkidcrypto/purpleair_api/issues/567))
+- fix(ci): pin cibuildwheel-version to 4.3.5 in PyPI and TestPyPI workflows ([#554](https://github.com/carlkidcrypto/purpleair_api/issues/554))
+
+#### Build System
+
+- build(deps): Bump tar ([#566](https://github.com/carlkidcrypto/purpleair_api/issues/566))
+- build(deps): Bump peter-evans/create-or-update-comment ([#557](https://github.com/carlkidcrypto/purpleair_api/issues/557))
+- build(deps): Bump cross-spawn ([#559](https://github.com/carlkidcrypto/purpleair_api/issues/559))
+- build(deps): Bump coverage in /python in the python-dependencies group ([#558](https://github.com/carlkidcrypto/purpleair_api/issues/558))
+
+#### Documentation Updates
+
+- docs(readme): group distribution versions, downloads, and status badges ([#547](https://github.com/carlkidcrypto/purpleair_api/issues/547))
+- docs(readme): move Matter section above Tests/Documentation and keep AI disclaimer at bottom ([#545](https://github.com/carlkidcrypto/purpleair_api/issues/545))
+- docs: add versioned documentation for v2026.11.26 ([#542](https://github.com/carlkidcrypto/purpleair_api/issues/542))
+
+#### Maintenance
+
+- chore(release): bump version to 2026.12.10b0 ([#571](https://github.com/carlkidcrypto/purpleair_api/issues/571))
+- chore(ci): bump carlkidcrypto/shared-workflows to 1ab790be0b61 ([#565](https://github.com/carlkidcrypto/purpleair_api/issues/565))
+- chore(ci): bump carlkidcrypto/shared-workflows pin to ccb67b7 ([#555](https://github.com/carlkidcrypto/purpleair_api/issues/555))
+- chore(ci): bump carlkidcrypto/shared-workflows pin to dd52702 ([#551](https://github.com/carlkidcrypto/purpleair_api/issues/551))
+- chore(ci): bump carlkidcrypto/shared-workflows to f1f9056d69ad ([#546](https://github.com/carlkidcrypto/purpleair_api/issues/546))
+- chore(docs): prune superseded CalSemVer/SemVer prerelease docs in python_sphinx_build.yml and docs/ ([#544](https://github.com/carlkidcrypto/purpleair_api/issues/544))
+
+#### Updates
+
+- [changelog] Update CHANGELOG.md ([#541](https://github.com/carlkidcrypto/purpleair_api/issues/541))
+
+---
 <a name="v2026.11.26"></a>
 ## [v2026.11.26](https://github.com/carlkidcrypto/purpleair_api/compare/v2026.11.24b0...v2026.11.26) (2026-11-26)
 
