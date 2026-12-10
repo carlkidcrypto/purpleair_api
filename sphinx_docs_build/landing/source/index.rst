@@ -34,6 +34,7 @@ Select a version of the documentation to browse:
 .. VERSION_LIST_START
 
 * `Latest Version <./html/index.html>`_
+* `v2026.12.10b0 <./html_v2026.12.10b0/index.html>`_
 * `v2026.11.26 <./html_v2026.11.26/index.html>`_
 * `v1.5.1 <./html_v1.5.1/index.html>`_
 * `v1.5.0 <./html_v1.5.0/index.html>`_
