@@ -33,10 +33,10 @@ tools:
   edit:
   bash: true
 imports:
-  - carlkidcrypto/shared-workflows/shared/copilot-defaults.md@8547acd05c15c5727e663fb842576fc190030684
-  - carlkidcrypto/shared-workflows/shared/safe-outputs-pr.md@8547acd05c15c5727e663fb842576fc190030684
-  - carlkidcrypto/shared-workflows/shared/codecov-coverage.md@8547acd05c15c5727e663fb842576fc190030684
-  - carlkidcrypto/shared-workflows/shared/pr-preflight-checklist.md@8547acd05c15c5727e663fb842576fc190030684
+  - carlkidcrypto/shared-workflows/shared/copilot-defaults.md@a4fd4c862d701ebca58944ad31ec99267c5dcda1
+  - carlkidcrypto/shared-workflows/shared/safe-outputs-pr.md@a4fd4c862d701ebca58944ad31ec99267c5dcda1
+  - carlkidcrypto/shared-workflows/shared/codecov-coverage.md@a4fd4c862d701ebca58944ad31ec99267c5dcda1
+  - carlkidcrypto/shared-workflows/shared/pr-preflight-checklist.md@a4fd4c862d701ebca58944ad31ec99267c5dcda1
 ---
 
 # Coverage Checks And Suggested Fixes
@@ -55,13 +55,12 @@ implement minimal, safe fixes that improve coverage and reliability.
 Use the pre-fetched Codecov summary (`/tmp/gh-aw/agent/codecov/summary.md`, dashboard: https://app.codecov.io/gh/carlkidcrypto/purpleair_api) as the primary source of missed/partial lines in `purpleair_api/*.py`.
 
 If Codecov data is unavailable or you need to confirm locally:
-1. Run the static gap analyzer: `python3 .github/scripts/analyze_python_coverage_gaps.py`
-2. Or run local coverage:
+1. Run local coverage:
    ```bash
    python -m pip install -r tests/requirements.txt coverage requests_mock
    cd tests && coverage run -m unittest && coverage xml -o coverage.xml && coverage report
    ```
-3. Target: act if Python coverage is below 99% or tests reveal clear reliability gaps.
+2. Target: act if Python coverage is below 99% or tests reveal clear reliability gaps.
 
 ## Fix Strategy
 

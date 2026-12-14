@@ -27,9 +27,9 @@ tools:
   edit:
   bash: true
 imports:
-  - carlkidcrypto/shared-workflows/shared/safe-outputs-pr.md@8547acd05c15c5727e663fb842576fc190030684
-  - carlkidcrypto/shared-workflows/shared/docs-continuous-improvement-core.md@8547acd05c15c5727e663fb842576fc190030684
-  - carlkidcrypto/shared-workflows/shared/pr-preflight-checklist.md@8547acd05c15c5727e663fb842576fc190030684
+  - carlkidcrypto/shared-workflows/shared/safe-outputs-pr.md@a4fd4c862d701ebca58944ad31ec99267c5dcda1
+  - carlkidcrypto/shared-workflows/shared/docs-continuous-improvement-core.md@a4fd4c862d701ebca58944ad31ec99267c5dcda1
+  - carlkidcrypto/shared-workflows/shared/pr-preflight-checklist.md@a4fd4c862d701ebca58944ad31ec99267c5dcda1
 ---
 
 # Documentation Continuous Improvement
@@ -49,13 +49,7 @@ Audit and improve:
 
 ## Hard Requirements & Scope Limits (Token & AIC Optimization)
 
-0. **Deterministic Audit Helper**:
-   Execute the audit helper script to check for common typos, broken class casings, and syntax issues before doing any manual file reads:
-   ```bash
-   python3 .github/scripts/audit_docs.py
-   ```
-   If issues are found, you may use `python3 .github/scripts/audit_docs.py --fix` to auto-resolve them.
-
+- Follow the `docs-continuous-improvement-core` workflow rules (including running `audit_docs.py` fetched from `shared-workflows`).
 - **Single-Target Scope**: Limit each run to at most 1–2 documentation files or 1 Python module's docstrings (1–3 focused improvements maximum). Do not attempt a repo-wide audit in a single run.
 - **Bounded file reads**: Files larger than 20 KB must **not** be read in full. Use targeted `grep`, `head`, `tail`, or line-range views.
 - **Turn Budget**: Complete inspection and edits within 10–12 turns. If no clear improvements are found, stop cleanly without editing.
