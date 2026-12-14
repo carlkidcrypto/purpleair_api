@@ -8,11 +8,10 @@ The `release_tools/` directory provides release utilities for `purpleair_api` fo
 
 ## Available Tools
 
-### `bump_version.sh` (or `release.sh`)
+### `release.sh`
 
 Atomically bumps version strings across all tracked package and documentation files.
 
-- **Aliases**: `release_tools/release.sh` is a symlink to `bump_version.sh`.
 - **Validation**: Supports Semantic Versioning (e.g. `1.5.1`, `1.5.1a1`) and Calendar Versioning.
 - **Auto-detection**: Automatically extracts the current version from `setup.cfg` if omitted.
 - **Safety checks**:
@@ -24,16 +23,16 @@ Atomically bumps version strings across all tracked package and documentation fi
 
 ```bash
 # Preview changes without modifying files
-./release_tools/bump_version.sh --dry-run 1.5.1
+./release_tools/release.sh --dry-run 1.5.1
 
 # Bump version and automatically verify code formatting, docs (-W), and tests
-./release_tools/bump_version.sh --verify 1.5.1
+./release_tools/release.sh --verify 1.5.1
 
 # Bump version directly
-./release_tools/bump_version.sh 1.5.1
+./release_tools/release.sh 1.5.1
 
 # Specify old version explicitly (if needed)
-./release_tools/bump_version.sh 1.5.1 1.5.1a1
+./release_tools/release.sh 1.5.1 1.5.1a1
 ```
 
 ### Options
@@ -48,7 +47,7 @@ Atomically bumps version strings across all tracked package and documentation fi
 
 ## Managed File Touchpoints
 
-When running `bump_version.sh` (or `release.sh`) in `purpleair_api`, the following files are synchronized:
+When running `release.sh` in `purpleair_api`, the following files are synchronized:
 
 1. `python/setup.cfg` &mdash; Python package distribution version (`version = <VER>`)
 2. `python/pyproject.toml` &mdash; Modern Python build system specification (`version = "<VER>"`)
@@ -81,9 +80,8 @@ The following files are intentionally excluded from version bump scripts:
    ```
 2. **Execute version bump with verification**:
    ```bash
-   ./release_tools/bump_version.sh --verify 2026.11.11a0
+   ./release_tools/release.sh --verify 2026.11.11a0
    ```
-   *(or use the symlink `./release_tools/release.sh --verify 2026.11.11a0`)*
 3. **Inspect the git status and diff**:
    ```bash
    git diff
