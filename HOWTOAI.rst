@@ -2,6 +2,12 @@ How to Use AI with purpleair_api
 ================================
 *A practical guide for contributing to purpleair_api using AI coding assistants*
 
+.. note::
+
+   For centralized ecosystem agents, shared skills, and reusable workflows, see
+   `.github/README.md <.github/README.md>`__. For GitHub Copilot code review
+   instructions, see `.github/copilot-instructions.md <.github/copilot-instructions.md>`__.
+
 purpleair_api benefits from thoughtful AI-assisted development, but contributors must maintain high standards for code quality, security, and collaboration. Whether you use GitHub Copilot, Cursor, Claude, or other AI tools, this guide will help you contribute effectively.
 
 ------------------------------------------------------------------------------
