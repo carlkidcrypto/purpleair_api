@@ -14,15 +14,31 @@ permissions:
   contents: read
 
 jobs:
-  verify-syntax:
+  pack-nuget:
     permissions:
       contents: read
-    uses: ./.github/workflows/verify_syntax.yml
+      packages: write
+      id-token: write
+    uses: carlkidcrypto/shared-workflows/.github/workflows/reusable_nuget_publish.yml@a4fd4c862d701ebca58944ad31ec99267c5dcda1
+    with:
+      project-path: csharp/PurpleAirAPI.csproj
+      dotnet-version: '8.0.x'
+      python-version: '3.14'
+      environment-name: build_and_publish_to_nuget
+      build-runtimes: false
+      pack-setup-cmd: |
+        sudo apt-get update
+        sudo apt-get install -y libcurl4-openssl-dev swig build-essential mono-complete
+        pip install --only-binary :all: meson==1.3.2 ninja==1.11.1.1
+        meson setup builddir -Dgo_bindings=false -Djavascript_bindings=false
+        ninja -C builddir
+      pack-extra-args: -p:GeneratedSourcesDir=${{ github.workspace }}/builddir/csharp/
+      skip-publish: true
+    secrets: inherit
 
-  pack-and-publish-nuget:
-    needs: verify-syntax
-    if: ${{ always() && (needs.verify-syntax.result == 'success' || needs.verify-syntax.result == 'skipped') }}
-    name: Pack and Publish to NuGet
+  publish:
+    needs: pack-nuget
+    name: Publish to NuGet
     runs-on: ubuntu-latest
     environment: build_and_publish_to_nuget
     permissions:
@@ -32,36 +48,11 @@ jobs:
     env:
       NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
-        with:
-          python-version: '3.14'
-
-      - name: Set up .NET SDK
-        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73  # v6.1.0
-        with:
-          dotnet-version: '8.0.x'
-
-      - name: Install system dependencies & build C# bindings
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y libcurl4-openssl-dev swig build-essential mono-complete
-          pip install --only-binary :all: meson==1.3.2 ninja==1.11.1.1
-          meson setup builddir -Dgo_bindings=false -Djavascript_bindings=false
-          ninja -C builddir
-
-      - name: Build and Pack NuGet Package
-        run: dotnet pack csharp/PurpleAirAPI.csproj -c Release -o dist-nuget -p:GeneratedSourcesDir=${{ github.workspace }}/builddir/csharp/
-
-      - name: Upload NuGet Package Artifact
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+      - name: Download NuGet Package Artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
         with:
           name: nuget-package
-          path: dist-nuget/*.nupkg
-          retention-days: 7
+          path: dist-nuget
 
       - name: Authenticate with NuGet.org (OIDC Trusted Publishing)
         if: ${{ env.NUGET_API_KEY == '' }}
