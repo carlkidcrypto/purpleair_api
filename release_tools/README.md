@@ -8,31 +8,27 @@ The `release_tools/` directory provides release utilities for `purpleair_api` fo
 
 ## Available Tools
 
-### `release.sh`
+### `release.sh` & `release_config.json`
 
-Atomically bumps version strings across all tracked package and documentation files.
+`release.sh` is a thin shim pinned to `carlkidcrypto/shared-workflows/scripts/bump_version.py` and configured per repository via `release_tools/release_config.json`. It atomically bumps version strings across all tracked package, source, and documentation files.
 
-- **Validation**: Supports Semantic Versioning (e.g. `1.5.1`, `1.5.1a1`) and Calendar Versioning.
-- **Auto-detection**: Automatically extracts the current version from `setup.cfg` if omitted.
+- **Validation**: Supports CalSemVer (e.g. `2026.12.10`, `2026.12.10b0`) and SemVer 2.0.0 (`2026.12.10-beta.0`), rejecting invalid leading zeroes in CalSemVer months/days.
+- **Auto-detection**: Automatically reads the current version from `version_source` (`python/setup.cfg`) in `release_tools/release_config.json`.
 - **Safety checks**:
-  - Ensures required target files contain the expected current version before making edits.
-  - Checks after replacement that no stale references to the old version remain in tracked active files.
-  - Leaves historical files (e.g. `CHANGELOG.md`) and generated HTML intact.
+  - Preserves native PEP 440 vs. SemVer 2.0.0 formatting per manifest (`package.json`, `package-lock.json`, `*.csproj`, and configured `semver_files`).
+  - Excludes historical files (`CHANGELOG.md`), generated HTML (`docs/**`), test suites, and Matter 1.5.1 specification files.
 
 ### Command-Line Usage
 
 ```bash
 # Preview changes without modifying files
-./release_tools/release.sh --dry-run 1.5.1
+./release_tools/release.sh --dry-run 2026.12.10
 
-# Bump version and automatically verify code formatting, docs (-W), and tests
-./release_tools/release.sh --verify 1.5.1
+# Bump version and automatically verify code formatting and tests
+./release_tools/release.sh --verify 2026.12.10
 
 # Bump version directly
-./release_tools/release.sh 1.5.1
-
-# Specify old version explicitly (if needed)
-./release_tools/release.sh 1.5.1 1.5.1a1
+./release_tools/release.sh 2026.12.10
 ```
 
 ### Options
@@ -40,7 +36,8 @@ Atomically bumps version strings across all tracked package and documentation fi
 | Flag | Long Option | Description |
 | :--- | :--- | :--- |
 | `-n` | `--dry-run` | Shows files that would be modified without writing changes. |
-| `-v` | `--verify` | Runs Black formatting check, Sphinx doc build with `-W` (zero warnings), and pytest suite. |
+| `-v` | `--verify` | Runs Black formatting check on `conf.py` and `verify_commands` from `release_config.json`. |
+| `--json` | `--json` | Emits machine-readable JSON output. |
 | `-h` | `--help` | Displays help message and examples. |
 
 ---

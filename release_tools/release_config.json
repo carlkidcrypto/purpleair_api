@@ -1,0 +1,20 @@
+{
+  "version_source": "python/setup.cfg",
+  "excludes": [
+    "tests/**",
+    "python/tests/**",
+    "purpleair_api/PurpleAirMatterConverter.py",
+    "python/purpleair_api/PurpleAirMatterConverter.py",
+    "HOWTO_MATTER.rst",
+    "sphinx_docs_build/source/PurpleAirMatterConverter.rst",
+    "sphinx_docs_build/source/matter_implementation.rst",
+    "sphinx_docs_build/source/software_requirements.rst",
+    ".github/workflows/matter-standards-watcher.md"
+  ],
+  "semver_files": [
+    "tools/generate_winget_manifest.py"
+  ],
+  "verify_commands": [
+    ["pytest", "python/tests/", "-q"]
+  ]
+}
