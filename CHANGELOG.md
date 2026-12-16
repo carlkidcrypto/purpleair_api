@@ -1,7 +1,34 @@
-Last Updated: 2026-12-10 21:48:23 UTC
+Last Updated: 2026-12-16 23:12:54 UTC
 
 # Changelog
 
+<a name="v2026.12.16b0"></a>
+## [v2026.12.16b0](https://github.com/carlkidcrypto/purpleair_api/compare/v2026.12.10b0...v2026.12.16b0) (2026-12-16)
+
+### Changes
+
+#### Documentation Updates
+
+- docs: add versioned documentation for v2026.12.10b0 ([#573](https://github.com/carlkidcrypto/purpleair_api/issues/573))
+
+#### Maintenance
+
+- chore(release): bump version to v2026.12.16b0 ([#590](https://github.com/carlkidcrypto/purpleair_api/issues/590))
+- chore(ci): bump shared-workflows SHA to 1713fb5 and remove duplicated winget generator ([#589](https://github.com/carlkidcrypto/purpleair_api/issues/589))
+- chore(sonar): include tests and release_tools in SonarCloud analysis ([#587](https://github.com/carlkidcrypto/purpleair_api/issues/587))
+- chore(release): migrate release_tools/release.sh to shared-workflows bump_version_shim ([#586](https://github.com/carlkidcrypto/purpleair_api/issues/586))
+- chore: migrate NuGet and Python test workflows to shared-workflows ([#585](https://github.com/carlkidcrypto/purpleair_api/issues/585))
+- chore: adopt shared-workflows DRY wave 3 (a4fd4c8) ([#584](https://github.com/carlkidcrypto/purpleair_api/issues/584))
+- chore: adopt shared-workflows DRY wave 2 (8547acd) ([#583](https://github.com/carlkidcrypto/purpleair_api/issues/583))
+- chore: prune drifted local agents and wrap release.sh ([#581](https://github.com/carlkidcrypto/purpleair_api/issues/581))
+- chore(ci): bump carlkidcrypto/shared-workflows to ecdb36b050d7 ([#577](https://github.com/carlkidcrypto/purpleair_api/issues/577))
+- chore(ci): bump carlkidcrypto/shared-workflows to f63a49428469 ([#576](https://github.com/carlkidcrypto/purpleair_api/issues/576))
+
+#### Updates
+
+- [changelog] Update CHANGELOG.md ([#572](https://github.com/carlkidcrypto/purpleair_api/issues/572))
+
+---
 <a name="v2026.12.10b0"></a>
 ## [v2026.12.10b0](https://github.com/carlkidcrypto/purpleair_api/compare/v2026.11.26...v2026.12.10b0) (2026-12-10)
 
