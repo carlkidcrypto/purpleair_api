@@ -11,9 +11,7 @@
     "sphinx_docs_build/source/software_requirements.rst",
     ".github/workflows/matter-standards-watcher.md"
   ],
-  "semver_files": [
-    "tools/generate_winget_manifest.py"
-  ],
+  "semver_files": [],
   "verify_commands": [
     ["pytest", "python/tests/", "-q"]
   ]
