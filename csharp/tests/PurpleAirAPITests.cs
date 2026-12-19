@@ -125,7 +125,9 @@ namespace PurpleAirAPI.Tests
                 )
             );
             Assert.False(purpleairapi_base.has_api_error_payload("{\"sensor\":{\"name\":\"ok\"}}"));
-            Assert.False(purpleairapi_base.has_api_error_payload("time_stamp,pm2.5\n1700000000,3.2\n"));
+            Assert.False(
+                purpleairapi_base.has_api_error_payload("time_stamp,pm2.5\n1700000000,3.2\n")
+            );
         }
 
         [Fact]
