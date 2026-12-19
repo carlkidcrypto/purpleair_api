@@ -11,6 +11,9 @@ describe("PurpleAirAPI", () => {
     PurpleAirAPIError,
     StringMap,
     StringVector,
+    verify_request_status_codes,
+    has_api_error_payload,
+    get_accepted_field_names,
   } = require("../index");
 
   describe("PurpleAirReadAPI", () => {
@@ -96,6 +99,40 @@ describe("PurpleAirAPI", () => {
       expect(vec).toBeDefined();
       vec.add("test_item");
       expect(vec.size()).toBe(1);
+    });
+  });
+
+  describe("PurpleAirAPIHelpers (v1.2.x parity)", () => {
+    test("should verify 204 success and 402/405/415/429 error status codes", () => {
+      expect(verify_request_status_codes(200)).toBe(true);
+      expect(verify_request_status_codes(204)).toBe(true);
+      expect(verify_request_status_codes(402)).toBe(false);
+      expect(verify_request_status_codes(405)).toBe(false);
+      expect(verify_request_status_codes(415)).toBe(false);
+      expect(verify_request_status_codes(429)).toBe(false);
+    });
+
+    test("should detect HTTP 200 DataInitializingError JSON payload", () => {
+      expect(
+        has_api_error_payload(
+          '{"api_version":"V1.2.2","error":"DataInitializingError","description":"Retry"}'
+        )
+      ).toBe(true);
+      expect(has_api_error_payload('{"sensor":{"name":"ok"}}')).toBe(false);
+      expect(has_api_error_payload("time_stamp,pm2.5\n1700000000,3.2\n")).toBe(
+        false
+      );
+    });
+
+    test("should expose visibility/haze fields in get_accepted_field_names", () => {
+      const fieldsVec = get_accepted_field_names();
+      const fields = [];
+      for (let i = 0; i < fieldsVec.size(); i++) {
+        fields.push(fieldsVec.get(i));
+      }
+      expect(fields).toContain("scattering_coefficient");
+      expect(fields).toContain("deciviews");
+      expect(fields).toContain("visual_range");
     });
   });
 

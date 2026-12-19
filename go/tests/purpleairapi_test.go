@@ -95,3 +95,35 @@ func TestNewPurpleAirAPIError(t *testing.T) {
 		t.Errorf("expected 'Test error message', got %q", got)
 	}
 }
+
+// TestPurpleAirAPIHelpersV12Parity verifies status codes, HTTP 200 DataInitializingError
+// detection, and canonical accepted field names exposed from the C++ core.
+func TestPurpleAirAPIHelpersV12Parity(t *testing.T) {
+	if !purpleairapi.Verify_request_status_codes(200) || !purpleairapi.Verify_request_status_codes(204) {
+		t.Fatal("expected 200 and 204 to be success status codes")
+	}
+	for _, code := range []int{402, 405, 415, 429} {
+		if purpleairapi.Verify_request_status_codes(code) {
+			t.Errorf("expected %d to be an error status code", code)
+		}
+	}
+
+	if !purpleairapi.Has_api_error_payload(`{"api_version":"V1.2.2","error":"DataInitializingError","description":"Retry"}`) {
+		t.Fatal("expected Has_api_error_payload to detect HTTP 200 DataInitializingError")
+	}
+	if purpleairapi.Has_api_error_payload(`{"sensor":{"name":"ok"}}`) {
+		t.Fatal("expected normal sensor JSON not to be flagged as an API error")
+	}
+
+	fields := purpleairapi.Get_accepted_field_names()
+	defer purpleairapi.DeleteStringVector(fields)
+	seen := make(map[string]bool, int(fields.Size()))
+	for i := 0; i < int(fields.Size()); i++ {
+		seen[fields.Get(i)] = true
+	}
+	for _, expected := range []string{"scattering_coefficient", "deciviews", "visual_range"} {
+		if !seen[expected] {
+			t.Errorf("expected %q in Get_accepted_field_names()", expected)
+		}
+	}
+}

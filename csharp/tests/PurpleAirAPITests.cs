@@ -106,4 +106,35 @@ namespace PurpleAirAPI.Tests
             Assert.Equal("Test error message", error.get_message());
         }
     }
+
+    public class PurpleAirAPIHelpersTests
+    {
+        [Fact]
+        public void TestStatusCodesAndApiErrorPayload()
+        {
+            Assert.True(purpleairapi_base.verify_request_status_codes(200));
+            Assert.True(purpleairapi_base.verify_request_status_codes(204));
+            Assert.False(purpleairapi_base.verify_request_status_codes(402));
+            Assert.False(purpleairapi_base.verify_request_status_codes(405));
+            Assert.False(purpleairapi_base.verify_request_status_codes(415));
+            Assert.False(purpleairapi_base.verify_request_status_codes(429));
+
+            Assert.True(
+                purpleairapi_base.has_api_error_payload(
+                    "{\"api_version\":\"V1.2.2\",\"error\":\"DataInitializingError\",\"description\":\"Retry\"}"
+                )
+            );
+            Assert.False(purpleairapi_base.has_api_error_payload("{\"sensor\":{\"name\":\"ok\"}}"));
+            Assert.False(purpleairapi_base.has_api_error_payload("time_stamp,pm2.5\n1700000000,3.2\n"));
+        }
+
+        [Fact]
+        public void TestAcceptedFieldNamesIncludeVisibilityFields()
+        {
+            var fields = purpleairapi_base.get_accepted_field_names();
+            Assert.Contains("scattering_coefficient", fields);
+            Assert.Contains("deciviews", fields);
+            Assert.Contains("visual_range", fields);
+        }
+    }
 }
