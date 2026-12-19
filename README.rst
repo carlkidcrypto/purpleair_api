@@ -1,11 +1,11 @@
 purple_air_api (PAA)
 ====================
 
-This is a wrapper for the PurpleAirAPI (PAA) with a **C++ backend and SWIG bindings** for Python, JavaScript, C#, and Go. Details of the API can be found using this link: https://api.purpleair.com/#api-welcome
+**A cross-platform, multi-language client library for PurpleAir air quality sensors**—powered by a shared **C++17 / libcurl core** with **SWIG 4.x bindings** for **Python**, **JavaScript (Node.js)**, **C# (.NET)**, and **Go**.
 
-To use the PurpleAirAPI (PAA), API keys are required. You can get API keys by sending an email to ``contact@purpleair.com`` with a first and last name to assign them to.
+Query real-time and historical air quality telemetry from the PurpleAir Cloud API, manage sensor groups, poll PurpleAir sensors directly over your local Wi-Fi/LAN (**no API key required**), and convert sensor readings into **Matter 1.5.1** smart-home device payloads with built-in EPA AQI calculation.
 
-**New in CalSemVer**: The library now uses a high-performance C++ backend with SWIG bindings, providing native performance while maintaining full backward compatibility with existing Python code.
+Official PurpleAir API reference: https://api.purpleair.com/#api-welcome
 
 |python_tests| |javascript_tests| |csharp_tests| |go_tests| |black| |sphinx_docs|
 
@@ -101,7 +101,7 @@ To use the PurpleAirAPI (PAA), API keys are required. You can get API keys by se
    :alt: License
 
 How to Support This Project
-----------------------------
+---------------------------
 
 .. image:: https://cdn.buymeacoffee.com/buttons/default-orange.png
    :target: https://www.buymeacoffee.com/carlkidcrypto
@@ -109,214 +109,278 @@ How to Support This Project
    :height: 41
    :width: 174
 
-Purpose
--------
+What Is PurpleAir API (PAA)?
+----------------------------
 
-This package is designed to be used for making tools around the PurpleAir API.
+``purpleair_api`` is a developer-friendly SDK for building air quality tools, dashboards, data loggers, and smart-home bridges around `PurpleAir <https://www2.purpleair.com/>`_ sensors.
 
-For example, PAA data loggers - https://github.com/carlkidcrypto/purpleair_data_logger
+Rather than maintaining separate implementations per language, ``purpleair_api`` wraps a high-performance **C++17 core** (using ``libcurl``) with **SWIG 4.x** to deliver consistent native bindings for **Python**, **JavaScript/Node.js**, **C#/.NET**, and **Go**, while keeping a clean, backward-compatible Python API.
 
-Requirements
-------------
+What Does It Do?
+----------------
 
-* Python 3.10 or higher (supports Python 3.10, 3.11, 3.12, 3.13, and 3.14)
-* requests library
+* **Cloud Read API (``PurpleAirReadAPI``)**: Query single sensors, multi-sensor geographic bounding boxes, historical time-series data (10-minute to 1-year averages), and sensor groups/members from ``api.purpleair.com``.
+* **Cloud Write API (``PurpleAirWriteAPI``)**: Create and delete sensor groups and manage group members programmatically.
+* **Local LAN Sensor API (``PurpleAirLocalAPI``)**: Poll one or more PurpleAir sensors directly over your local network via their ``/json`` endpoint—**zero cloud API keys or internet access required**.
+* **Unified Entry Point (``PurpleAirAPI``)**: Combine Cloud Read, Cloud Write, and Local LAN polling into a single Python client with automatic API key validation and safe debug logging (never logs API keys in plain text).
+* **Matter 1.5.1 Smart-Home Conversion (``PurpleAirMatterConverter``)**: Transform raw cloud or local sensor payloads into Matter 1.5.1 Air Quality, Temperature, Humidity, and Environmental Sensor cluster structures with EPA AQI calculation.
+* **Built-In Ecosystem Foundation**: Powers downstream projects including `purpleair_data_logger <https://github.com/carlkidcrypto/purpleair_data_logger>`_ (TimescaleDB/SQLite/CSV archival) and `purpleair-matterbridge <https://github.com/carlkidcrypto/purpleair-matterbridge>`_ (Matter bridge for Apple Home, Google Home, Alexa, and Home Assistant).
+
+Supported Languages & Platforms
+-------------------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 16 14 26 22 22
+
+   * - Language
+     - Registry
+     - Install Command
+     - Supported Runtimes
+     - Platforms / Guide
+   * - **Python**
+     - `PyPI <https://pypi.org/project/purpleair_api/>`_
+     - ``python3 -m pip install purpleair_api``
+     - Python 3.11 – 3.15
+     - Linux, macOS, Windows
+   * - **JavaScript / Node.js**
+     - `npm <https://www.npmjs.com/package/purpleair-api>`_
+     - ``npm install purpleair-api``
+     - Node.js >= 22 (Node-API)
+     - Linux, macOS, Windows (`Guide <javascript/README.rst>`__)
+   * - **C# / .NET**
+     - `NuGet <https://www.nuget.org/packages/PurpleAirApi>`_
+     - ``dotnet add package PurpleAirApi``
+     - .NET 6.0 & 8.0+
+     - Linux, macOS, Windows (`Guide <csharp/README.rst>`__)
+   * - **Go**
+     - `pkg.go.dev <https://pkg.go.dev/github.com/carlkidcrypto/purpleair_api/go>`_
+     - ``go get github.com/carlkidcrypto/purpleair_api/go``
+     - Go 1.21+ (cgo)
+     - Linux, macOS (`Guide <go/README.rst>`__)
+   * - **Native C++17**
+     - Source (Meson)
+     - ``meson setup builddir && ninja -C builddir``
+     - C++17 + ``libcurl``
+     - Linux, macOS, Windows (`Guide <swig/README.rst>`__)
+
+Getting PurpleAir API Keys
+--------------------------
+
+* **Cloud Read / Write APIs**: API keys are required to query ``https://api.purpleair.com/v1``. Create keys in the `PurpleAir Developer Portal <https://develop.purpleair.com/>`_ or request keys by emailing ``contact@purpleair.com`` with a first and last name to assign them to.
+* **Local LAN Sensors**: No API key is required—pass the sensor's local IPv4 address(es) to ``PurpleAirLocalAPI`` or ``PurpleAirAPI(your_ipv4_address=[...])``.
 
 Installation
 ------------
 
-Prerequisites
-~~~~~~~~~~~~~
+Prebuilt packages (recommended)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The C++ backend requires:
-
-- **Linux/Ubuntu**: ``sudo apt-get install build-essential libcurl4-openssl-dev swig meson ninja-build``
-- **macOS**: ``brew install curl swig meson ninja``
-- **Windows**: Visual Studio C++, SWIG, curl library, Meson, and Ninja
-
-Installation via pip
-~~~~~~~~~~~~~~~~~~~~
-
-You can install the PurpleAir API via pip:
+For most users, install the prebuilt package for your language directly—no compiler required for Python wheels, npm packages, or NuGet packages:
 
 .. code-block:: bash
 
+   # Python (PyPI)
    python3 -m pip install purpleair_api
 
-Installation from source
-~~~~~~~~~~~~~~~~~~~~~~~~
+   # JavaScript / Node.js (npm)
+   npm install purpleair-api
 
-You can also install PurpleAir API by cloning down this repo:
+   # C# / .NET (NuGet)
+   dotnet add package PurpleAirApi
+
+   # Go (cgo module — requires libcurl headers and C++17 toolchain)
+   go get github.com/carlkidcrypto/purpleair_api/go
+
+Prerequisites for building from source
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+If you are building from source or compiling the C++17 core / SWIG bindings locally:
+
+* **Linux (Ubuntu/Debian)**: ``sudo apt-get install build-essential libcurl4-openssl-dev swig meson ninja-build``
+* **macOS (Homebrew)**: ``brew install curl swig meson ninja``
+* **Windows**: Visual Studio C++ (C++17), SWIG 4.x, ``libcurl`` (or Meson WrapDB fallback), Meson, and Ninja
+
+Building from source
+~~~~~~~~~~~~~~~~~~~~
 
 .. code-block:: bash
 
    git clone https://github.com/carlkidcrypto/purpleair_api.git
    cd purpleair_api
 
-Multi-Language Installation & Quick Start
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+* **Python**:
 
-``purpleair_api`` is built on a shared C++17 core with **SWIG 4.x bindings** across 4 target languages (**Python**, **JavaScript/Node.js**, **C#/.NET**, and **Go**).
+  .. code-block:: bash
 
-**Python (PyPI)**
+     cd python && python3 -m pip install .
 
-.. code-block:: bash
-
-   python3 -m pip install purpleair_api
-
-.. code-block:: python
-
-   from purpleair_api.PurpleAirAPI import PurpleAirAPI
-
-   api = PurpleAirAPI("YOUR_READ_KEY")
-   data = api.request_sensor_data(1234)
-
-**JavaScript / Node.js (npm)**
-
-.. code-block:: bash
-
-   npm install purpleair-api
-
-.. code-block:: javascript
-
-   const { PurpleAirAPI } = require("purpleair-api");
-
-   const api = new PurpleAirAPI("YOUR_READ_KEY", "");
-   console.log(api.request_sensor_data(1234));
-
-**C# / .NET (NuGet)**
-
-.. code-block:: bash
-
-   dotnet add package PurpleAirApi
-
-.. code-block:: csharp
-
-   using PurpleAirApi;
-
-   using var api = new PurpleAirAPI("YOUR_READ_KEY");
-   string json = api.request_sensor_data(1234);
-
-**Go (cgo module)**
-
-.. code-block:: bash
-
-   go get github.com/carlkidcrypto/purpleair_api/go
-
-.. code-block:: go
-
-   import purpleair "github.com/carlkidcrypto/purpleair_api/go"
-
-   api := purpleair.NewPurpleAirAPI("YOUR_READ_KEY")
-   defer purpleair.DeletePurpleAirAPI(api)
-
-Building Bindings From Source
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-- **Python**: ``cd python && python -m pip install .``
-- **JavaScript/Node.js**, **C#**, and **Go** use Meson/Ninja to build the
-  native parts first:
+* **JavaScript / Node.js**, **C#**, and **Go** (build the shared C++17 core and SWIG wrappers via Meson/Ninja):
 
   .. code-block:: bash
 
      meson setup builddir && ninja -C builddir
 
-  Then follow the language-specific steps in each binding's README:
+  Then follow the language-specific build/test instructions in each binding's README:
 
   - `javascript/README.rst <javascript/README.rst>`_
   - `csharp/README.rst <csharp/README.rst>`_
   - `go/README.rst <go/README.rst>`_
+  - `swig/README.rst <swig/README.rst>`_ (Native C++ core)
 
-- **Native C++**: See `swig/README.rst <swig/README.rst>`_
+Quick Start by Language
+-----------------------
 
-PurpleAirAPI Usage Example
----------------------------
-
-First we need to import the PurpleAir API (PAA):
+Python
+~~~~~~
 
 .. code-block:: python
 
    from purpleair_api.PurpleAirAPI import PurpleAirAPI
 
-Next we need to make an instance of PAA:
+   api = PurpleAirAPI(your_api_read_key="YOUR_READ_KEY")
+   data = api.request_sensor_data(1234)
+   print(data["sensor"]["name"], data["sensor"]["pm2.5"])
+
+JavaScript / Node.js
+~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: javascript
+
+   const { PurpleAirReadAPI, PurpleAirLocalAPI } = require("purpleair-api");
+
+   // Cloud API
+   const readApi = new PurpleAirReadAPI("YOUR_READ_KEY");
+   console.log(readApi.request_sensor_data(1234));
+
+   // Local LAN sensor (no API key needed)
+   const localApi = new PurpleAirLocalAPI(["192.168.1.50"]);
+   console.log(localApi.request_local_sensor_data());
+
+C# / .NET
+~~~~~~~~~
+
+.. code-block:: csharp
+
+   using System;
+   using PurpleAirAPI;
+
+   using var api = new PurpleAirReadAPI("YOUR_READ_KEY");
+   string json = api.request_sensor_data(1234);
+   Console.WriteLine(json);
+
+Go
+~~
+
+.. code-block:: go
+
+   package main
+
+   import (
+       "fmt"
+       purpleairapi "github.com/carlkidcrypto/purpleair_api/go/purpleairapi"
+   )
+
+   func main() {
+       api := purpleairapi.NewPurpleAirReadAPI("YOUR_READ_KEY")
+       defer purpleairapi.DeletePurpleAirReadAPI(api)
+
+       data := api.Request_sensor_data(12345, "", "")
+       fmt.Println(data)
+   }
+
+Python Usage Examples
+---------------------
+
+Unified ``PurpleAirAPI`` Client
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+``PurpleAirAPI`` is the main Python entry point. It automatically validates your Read/Write keys against ``/v1/keys`` and enables Read, Write, and Local submodules based on the arguments you provide:
 
 .. code-block:: python
 
-   my_paa = PurpleAirAPI(your_api_read_key, your_api_write_key, [your_ipv4_address])
+   from purpleair_api.PurpleAirAPI import PurpleAirAPI
 
-Now you can use that PAA instance to do things like:
+   my_paa = PurpleAirAPI(
+       your_api_read_key="YOUR_READ_KEY",
+       your_api_write_key="YOUR_WRITE_KEY",
+       your_ipv4_address=["192.168.1.50"],
+   )
 
-.. code-block:: python
+   # Cloud read
+   sensor = my_paa.request_sensor_data(1234)
 
-   retval = my_paa.request_sensor_data(1234)
+   # Local LAN read
+   local = my_paa.request_local_sensor_data()
 
 .. note::
-   PurpleAirAPI is the main entry point. It will load read, write, and local submodules
-   based on the parameters that are passed in upon construction. If you wish to only use a
-   small piece of PurpleAirAPI then see the examples below.
+   If you only need one capability (read-only, write-only, or local-only), you can instantiate the individual submodule classes directly as shown below.
 
-PurpleAirReadAPI Usage Example
--------------------------------
-
-First we need to import the PurpleAirReadAPI:
+Cloud Read API (``PurpleAirReadAPI``)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. code-block:: python
 
    from purpleair_api.PurpleAirReadAPI import PurpleAirReadAPI
 
-Now we need to make an instance of it:
+   my_paa = PurpleAirReadAPI("YOUR_READ_KEY")
 
-.. code-block:: python
+   # Single sensor with specific fields
+   sensor = my_paa.request_sensor_data(1234, fields="name,pm2.5,humidity,temperature")
 
-   my_paa = PurpleAirReadAPI(api_read_key)
+   # Multiple sensors inside a geographic bounding box
+   region = my_paa.request_multiple_sensors_data(
+       fields="name,pm2.5,latitude,longitude",
+       nwlng=-122.52,
+       nwlat=37.82,
+       selng=-122.35,
+       selat=37.70,
+   )
 
-Now we can use that instance to do things like:
-
-.. code-block:: python
-
-   retval = my_paa.request_multiple_sensors_data("name")
-
-PurpleAirWriteAPI Usage Example
---------------------------------
-
-First we need to import the PurpleAirWriteAPI:
+Cloud Write API (``PurpleAirWriteAPI``)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. code-block:: python
 
    from purpleair_api.PurpleAirWriteAPI import PurpleAirWriteAPI
 
-Now we need to make an instance of it:
+   my_paa = PurpleAirWriteAPI("YOUR_WRITE_KEY")
 
-.. code-block:: python
+   # Create a group and add a sensor member
+   group = my_paa.post_create_group_data(name="My Air Quality Group")
+   member = my_paa.post_create_member(group_id=1234, sensor_index=5678)
 
-   my_paa = PurpleAirWriteAPI(api_write_key)
+Local LAN API (``PurpleAirLocalAPI``)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Now we can use that instance to do things like:
-
-.. code-block:: python
-
-   retval = my_paa.post_create_member(group_id=1234, sensor_index=5678)
-
-PurpleAirLocalAPI Usage Example
---------------------------------
-
-First we need to import the PurpleAirLocalAPI:
+Query PurpleAir sensors directly on your local network without cloud keys:
 
 .. code-block:: python
 
    from purpleair_api.PurpleAirLocalAPI import PurpleAirLocalAPI
 
-Now we need to make an instance of it:
-
-.. code-block:: python
-
-   my_paa = PurpleAirLocalAPI(["ipv4_address"])
-
-Now we can use that instance to do things like:
-
-.. code-block:: python
-
+   # Single sensor returns a dict; multiple sensors return {ip: dict}
+   my_paa = PurpleAirLocalAPI(["192.168.1.50"])
    retval = my_paa.request_local_sensor_data()
+
+Error Handling
+~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+   from purpleair_api.PurpleAirAPIError import (
+       PurpleAirAPIError,
+       PurpleAirDeviceOfflineError,
+   )
+   from purpleair_api.PurpleAirLocalAPI import PurpleAirLocalAPI
+
+   try:
+       local = PurpleAirLocalAPI(["192.168.1.50"])
+       reading = local.request_local_sensor_data()
+   except PurpleAirDeviceOfflineError as exc:
+       print(f"Sensor offline or unreachable: {exc}")
+   except PurpleAirAPIError as exc:
+       print(f"PurpleAir API error: {exc}")
 
 Matter Device Converter (Matter 1.5.1)
 --------------------------------------
@@ -325,7 +389,7 @@ Map PurpleAir sensor data to **Matter** device type structures for use with
 Matter-compatible ecosystems (Apple Home, Google Home, Alexa, SmartThings,
 Home Assistant Matter integration).
 
-Supports Matter 1.5.1 Air Quality Sensor (Device Type 0x002D), Temperature Sensor,
+Supports Matter 1.5.1 Air Quality Sensor (Device Type ``0x002D``), Temperature Sensor,
 and Environmental Sensor device types with full EPA AQI calculation.
 
 .. code-block:: python
@@ -352,15 +416,28 @@ References:
 - Air Quality Measurement Cluster (0x005D) — https://github.com/project-chip/matter
 - EPA AQI Calculation — https://www.airnow.gov/sites/default/files/2022-05/AQI-Basics-Calculation.pdf
 
+Related Projects
+----------------
+
+* **PurpleAir Data Logger**: https://github.com/carlkidcrypto/purpleair_data_logger — Automated ingestion and long-term archival to TimescaleDB/PostgreSQL, SQLite, and CSV.
+* **PurpleAir Matterbridge**: https://github.com/carlkidcrypto/purpleair-matterbridge — Matterbridge plugin exposing PurpleAir sensors natively to Apple Home, Google Home, Alexa, and Home Assistant.
+
 Tests
 -----
 
-Refer to the test `README <python/tests/README.rst>`_
+Each language binding includes its own automated unit test suite (100% statement and branch coverage in Python, with Valgrind Memcheck on Linux CI):
+
+* **Python**: Refer to the test `README <python/tests/README.rst>`_ (``pytest python/tests/``)
+* **JavaScript**: ``cd javascript && npm test``
+* **C#**: ``cd csharp/tests && dotnet test``
+* **Go**: ``cd go && go test ./tests/...``
 
 Documentation
 -------------
 
-Full API documentation is available at https://carlkidcrypto.github.io/purpleair_api/
+* **Online API Docs & Version Switcher**: https://carlkidcrypto.github.io/purpleair_api/
+* **Software Requirements Specification**: ``sphinx_docs_build/source/software_requirements.rst``
+* **Matter 1.5.1 Implementation Guide**: https://carlkidcrypto.github.io/purpleair_api/matter_implementation.html
 
 ----
 
