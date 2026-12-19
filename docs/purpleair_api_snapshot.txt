@@ -1,6 +1,9 @@
 PurpleAir API v1.0.15 - API - PurpleAir
 
 ## GET /groups [groups] Get Groups List
+  [description] Retrieves a list of all groups owned by the provided api_key . Has a default rate limit of 400ms.
+  [header:Request-Headers]
+    - X-API-Key (String): Your PurpleAir API READ key.
   [success:Group Info]
     - groups (json): An array of groups owned by this api_key .
   [success:Group Members]
@@ -9,18 +12,40 @@ PurpleAir API v1.0.15 - API - PurpleAir
     - created (Number): The UTC timestamp from when the entry was created.
 
 ## POST /groups [groups] Create Group
+  [description] Creates a new group. Has a default rate limit of 100ms.
+  [header:Header]
+    - X-API-Key (String): Your PurpleAir API WRITE key.
   [parameter:Parameter]
     - name (json): The name to give the new group.
+  [error:Error 4xx]
+    - MissingNameValueError (400): Missing name value.
+    - InvalidParameterLengthError (400): A provided parameter value was longer than the maximum allowed length, which is specified in the error message.
 
 ## DELETE /groups/:group_id [groups] Delete Group
+  [description] As a safety precaution, attempting to delete a group with members will result in an error. Please delete the members first. Has a default rate limit of 100ms.
+  [header:Header]
+    - X-API-Key (String): Your PurpleAir API WRITE key.
   [parameter:Parameter]
     - group_id (Number): Groups unique ID.
+  [error:Error 4xx]
+    - InvalidParameterValueError (400): A provided parameter value was not valid. The error message will include the offending parameter name.
+    - GroupContainsMembersError (409): Cannot delete a group with members. Nothing was deleted.
+    - NothingDeletedError (404): Nothing was deleted.
 
 ## GET /groups/:group_id [groups] Get Group Detail
+  [description] Retrieves a list of all members of the specified group. Has a default rate limit of 100ms.
+  [header:Header]
+    - X-API-Key (String): Your PurpleAir API READ key.
   [parameter:Parameter]
     - group_id (Number): The group_id of the requested group. This group must be owned by the api_key .
+  [error:Error 4xx]
+    - InvalidParameterValueError (400): A provided parameter value was not valid. The error message will include the offending parameter name.
+    - GroupNotFoundError (404): Cannot find a group with the provided parameters.
 
 ## GET /groups/:group_id/members [groups] Get Members Data
+  [description] Retrieves a list of all sensors in the specified group. Has a default rate limit of 500ms. The returned JSON is identical to the Sensors -&gt; Current Readings API section and is detailed again below for your convenience.
+  [header:Header]
+    - X-API-Key (String): Your PurpleAir API READ key.
   [parameter:Parameter]
     - group_id (Number): The group_id of the requested group. This group must be owned by the api_key .
     - fields (String): The 'Fields' parameter specifies which 'sensor data fields' to include in the response. It accepts a comma-separated list of field names, optionally with per-field formatting options. For descriptions of individual fields, please see the ' sensor data fields ' section. Station information and status fields: name , icon , model , hardware , location_type , private , latitude , longitude , altitude , position_rating , led_brightness , firmware_version , firmware_upgrade , rssi , uptime , pa_latency , memory , last_seen , last_modified , date_created , channel_state , channel_flags , channel_flags_manual , channel_flags_auto , confidence , confidence_manual , confidence_auto Environmental fields: humidity , humidity_a , humidity_b , temperature , temperature_a , temperature_b , pressure , pressure_a , pressure_b Miscellaneous fields: voc , voc_a , voc_b , ozone1 , analog_input PM1.0 fields: pm1.0 , pm1.0_a , pm1.0_b , pm1.0_atm , pm1.0_atm_a , pm1.0_atm_b , pm1.0_cf_1 , pm1.0_cf_1_a , pm1.0_cf_1_b PM2.5 fields: pm2.5_alt , pm2.5_alt_a , pm2.5_alt_b , pm2.5 , pm2.5_a , pm2.5_b , pm2.5_atm , pm2.5_atm_a , pm2.5_atm_b , pm2.5_cf_1 , pm2.5_cf_1_a , pm2.5_cf_1_b PM2.5 pseudo (simple running) average fields: pm2.5_10minute , pm2.5_10minute_a , pm2.5_10minute_b , pm2.5_30minute , pm2.5_30minute_a , pm2.5_30minute_b , pm2.5_60minute , pm2.5_60minute_a , pm2.5_60minute_b , pm2.5_6hour , pm2.5_6hour_a , pm2.5_6hour_b , pm2.5_24hour , pm2.5_24hour_a , pm2.5_24hour_b , pm2.5_1week , pm2.5_1week_a , pm2.5_1week_b PM10.0 fields: pm10.0 , pm10.0_a , pm10.0_b , pm10.0_atm , pm10.0_atm_a , pm10.0_atm_b , pm10.0_cf_1 , pm10.0_cf_1_a , pm10.0_cf_1_b Visibility fields: scattering_coefficient , scattering_coefficient_a , scattering_coefficient_b , deciviews , deciviews_a , deciviews_b , visual_range , visual_range_a , visual_range_b Particle count fields: 0.3_um_count , 0.3_um_count_a , 0.3_um_count_b , 0.5_um_count , 0.5_um_count_a , 0.5_um_count_b , 1.0_um_count , 1.0_um_count_a , 1.0_um_count_b , 2.5_um_count , 2.5_um_count_a , 2.5_um_count_b , 5.0_um_count , 5.0_um_count_a , 5.0_um_count_b , 10.0_um_count 10.0_um_count_a , 10.0_um_count_b Obsolete: Thingspeak is no longer used to store data, so the following fields are no longer relevant. ThingSpeak fields, used to retrieve data from api.thingspeak.com: primary_id_a , primary_key_a , secondary_id_a , secondary_key_a , primary_id_b , primary_key_b , secondary_id_b , secondary_key_b Configurable Decimal Places You can control how many decimal places are returned for each numeric field by using the syntax: fieldname|dN , where N is the maximum number of decimal places to include. For example, if pm2.5_atm_a is recorded as 3.23 : Requested Field Returned Value pm2.5_atm_a|d0 3 pm2.5_atm_a|d1 3.2 pm2.5_atm_a|d2 3.23 pm2.5_atm_a|d3 3.23 Note: No trailing zeros are added if the requested number of decimal places exceeds those present in the stored value. Requesting pm2.5_atm_a|d3 in the table above returns 3.23 rather than 3.230 , because 3.23 is the actual value stored in the database. As decimal places are configurable per field , varying precision levels can be applied to different fields in the same request: fields=temperature|d1,pm2.5_atm_a|d2,pm2.5_atm_b|d0
@@ -96,8 +121,23 @@ PurpleAir API v1.0.15 - API - PurpleAir
     - channel_flags_auto (String[]): the same as channel_flags , but only reflects downgrades set automatically by PurpleAir systems.
     - channel_flags_manual (String[]): the same as channel_flags , but only reflects downgrades manually set by PurpleAir.
     - data (Object): An array of comma separated values, described by the fields array. Always use the item index from the desired fields value to lookup the correct data column since the order may change as columns are included or excluded.
+  [error:Error 4xx]
+    - InvalidDataReadKeyError (400): An invalid sensor data read_key was provided. Each sensor has its own, unique data read_key. This key is usually 16 characters long.
+    - InvalidParameterValueError (400): A provided parameter value was not valid. The error message will include the offending parameter name.
+    - MissingFieldsParameterError (400): Missing &quot;fields&quot; parameter.
+    - InvalidShowValueError (400): Show values should be integers separated by commas.
+    - InvalidLocationTypeError (400): Invalid location type. Permitted values are 0 = outside, 1 = inside.
+    - InvalidModifiedSinceError (400): Invalid modified since value. Expected a number with type Long.
+    - InvalidMaxAgeError (400): Max age must be a number.
+    - InvalidCfError (400): cf must be a number.
+    - InvalidFieldValueError (400): A provided field &lt;name&gt; was not found.
+    - InvalidBoundingBoxError (400): The bounding box is missing a point. Both NW and SE lat/lng co-ordinates should be provided.
+    - NotFoundError (404): Cannot find a sensor with the provided parameters. Check that the provided sensor_index is correct. If the sensor is privately registered, you must supply proper authentication (typically the sensor's private read_key ).
 
 ## POST /groups/:group_id/members [groups] Create Member
+  [description] Creates a member of the specified group from the provided sensor. A successful call typically costs more than 150 points, due to all real-time fields being returned for the newly created group member. Has a default rate limit of 100ms.
+  [header:Header]
+    - X-API-Key (String): Your PurpleAir API WRITE key.
   [parameter:Using <code>sensor_id</code> with a private sensor by ]
     - group_id (Integer): The group_id of the group to add a member to. This group must be owned by the api_key .
     - sensor_id (String): The sensor_id of the new member sensor. This must be AS PRINTED on the sensor’s label.
@@ -113,13 +153,29 @@ PurpleAir API v1.0.15 - API - PurpleAir
     - group_id (Integer): The group ID that was included in the request.
     - member_id (Integer): The member ID that was included in the request.
     - - (json): All fields from 'Get Sensor Data'.
+  [error:Error 4xx]
+    - DuplicateGroupEntryError (409): This sensor already exists in this group.
+    - MissingIdentifierError (404): Missing sensor_id or sensor_index value.
+    - InvalidLocationTypeError (400): Invalid location type. Permitted values are 0 = outside, 1 = inside.
+    - InvalidParameterValueError (400): A provided parameter value was not valid. The error message will include the offending parameter name.
+    - GroupNotFoundError (404): Cannot find a group with the provided parameters.
+    - NotFoundError (404): Cannot find a sensor with the provided parameters. Check that the provided sensor_index is correct. If the sensor is privately registered, you must supply proper authentication (typically the sensor's private read_key ).
 
 ## DELETE /groups/:group_id/members/:member_id [groups] Delete Member
+  [description] Deletes a member from the specified group. Has a default rate limit of 100ms.
+  [header:Header]
+    - X-API-Key (String): Your PurpleAir API WRITE key.
   [parameter:Parameter]
     - group_id (Number): Groups unique ID.
     - member_id (Number): Members unique ID.
+  [error:Error 4xx]
+    - InvalidParameterValueError (400): A provided parameter value was not valid. The error message will include the offending parameter name.
+    - NothingDeletedError (404): Nothing was deleted.
 
 ## GET /groups/:group_id/members/:member_id [groups] Get Member Data
+  [description] Retrieves the latest data of a single sensor matching the provided member_id . Has a default rate limit of 100ms.
+  [header:Header]
+    - X-API-Key (String): Your PurpleAir API READ key.
   [parameter:Parameter]
     - group_id (Number): Groups unique ID.
     - member_id (Number): Members unique ID.
@@ -178,8 +234,15 @@ PurpleAir API v1.0.15 - API - PurpleAir
     - pm2&#46;5_24hour (Number): 24 hour pseudo (estimated) average for PM2.5
     - pm2&#46;5_1week (Number): 1 week pseudo (estimated) average for PM2.5
     - time_stamp (Long): The servers UTC (Unix) time stamp from when data was received for this channel.
+  [error:Error 4xx]
+    - InvalidParameterValueError (400): A provided parameter value was not valid. The error message will include the offending parameter name.
+    - InvalidFieldValueError (400): A provided field &lt;name&gt; was not found.
+    - NotFoundError (404): Cannot find a sensor with the provided parameters. Check that the provided sensor_index is correct. If the sensor is privately registered, you must supply proper authentication (typically the sensor's private read_key ).
 
 ## GET /groups/:group_id/members/:member_id/history/csv [groups] Get Member History
+  [description] Retrieves historical data for a single sensor matching the provided member_id . Has a default rate limit of 1000ms (1 second).
+  [header:Header]
+    - X-API-Key (String): Your PurpleAir API READ key.
   [parameter:Parameter]
     - group_id (Number): Groups unique ID.
     - member_id (Number): Members unique ID.
@@ -188,12 +251,26 @@ PurpleAir API v1.0.15 - API - PurpleAir
     - end_timestamp (Long): The end time stamp of the history to return. Query is executed using data_time_stamp &lt; end_timestamp . This can be specified as a UNIX time stamp in seconds or an ISO 8601 string. If not specified, the maximum amount of data for the requested average will be returned starting from the provided start_timestamp .
     - average (Integer): The desired average in minutes. The amount of data that can be returned in a single response depends on the average used in the request. Valid values are as follows: Average Maximum Data Returnable per Request 0 (Real-time) 30 days 10 (10-minute) 60 days 30 (30-minute) 90 days 60 (1-hour) 180 days 360 (6-hour) 1 year 1440 (1-day) 2 years 10080 (1-week) 5 years 43200 (1-month) 20 years 525600 (1-year) 100 years
     - fields (String): The 'Fields' parameter specifies which 'sensor data fields' to include in the response. It accepts a comma-separated list of field names, optionally with per-field formatting options. For descriptions of individual fields, please see the ' sensor data fields ' section. Note: Not all fields are available as history fields and we will be working to add more as time goes on. Fields marked with an asterisk (*) may not be available when using averages. Station information and status fields: hardware *, latitude *, longitude *, altitude *, firmware_version *, private , rssi , uptime , pa_latency , memory Environmental fields: humidity , humidity_a , humidity_b , temperature , temperature_a , temperature_b , pressure , pressure_a , pressure_b Miscellaneous fields: voc , voc_a , voc_b , analog_input PM1.0 fields: pm1.0_atm , pm1.0_atm_a , pm1.0_atm_b , pm1.0_cf_1 , pm1.0_cf_1_a , pm1.0_cf_1_b PM2.5 fields: pm2.5_alt , pm2.5_alt_a , pm2.5_alt_b , pm2.5_atm , pm2.5_atm_a , pm2.5_atm_b , pm2.5_cf_1 , pm2.5_cf_1_a , pm2.5_cf_1_b PM10.0 fields: pm10.0_atm , pm10.0_atm_a , pm10.0_atm_b , pm10.0_cf_1 , pm10.0_cf_1_a , pm10.0_cf_1_b Visibility fields: scattering_coefficient , scattering_coefficient_a , scattering_coefficient_b , deciviews , deciviews_a , deciviews_b , visual_range , visual_range_a , visual_range_b Particle count fields: 0.3_um_count , 0.3_um_count_a , 0.3_um_count_b , 0.5_um_count , 0.5_um_count_a , 0.5_um_count_b , 1.0_um_count , 1.0_um_count_a , 1.0_um_count_b , 2.5_um_count , 2.5_um_count_a , 2.5_um_count_b , 5.0_um_count , 5.0_um_count_a , 5.0_um_count_b , 10.0_um_count , 10.0_um_count_a , 10.0_um_count_b Configurable Decimal Places You can control how many decimal places are returned for each numeric field by using the syntax: fieldname|dN , where N is the maximum number of decimal places to include. For example, if pm2.5_atm_a is recorded as 3.23 : Requested Field Returned Value pm2.5_atm_a|d0 3 pm2.5_atm_a|d1 3.2 pm2.5_atm_a|d2 3.23 pm2.5_atm_a|d3 3.23 Note: No trailing zeros are added if the requested number of decimal places exceeds those present in the stored value. Requesting pm2.5_atm_a|d3 in the table above returns 3.23 rather than 3.230 , because 3.23 is the actual value stored in the database. As decimal places are configurable per field , varying precision levels can be applied to different fields in the same request: fields=temperature|d1,pm2.5_atm_a|d2,pm2.5_atm_b|d0
+  [error:Error 4xx]
+    - MissingRequiredParameterError (400): A required parameter value was not provided. The error message will include the missing parameter name.
+    - InvalidParameterValueError (400): A provided parameter value was not valid. The error message will include the offending parameter name.
+    - InvalidFieldValueError (400): A provided field &lt;name&gt; was not found.
+    - InvalidAverageError (400): A provided average &lt;value&gt; was not valid.
+    - InvalidTimestampError (400): A provided timestamp value &lt;name&gt; was not valid.
+    - InvalidTimestampSpanError (400): A provided timestamp span was not valid. See the specific error message for more details.
+    - NotFoundError (404): Cannot find a sensor with the provided parameters. Check that the provided sensor_index is correct. If the sensor is privately registered, you must supply proper authentication (typically the sensor's private read_key ).
 
 ## GET /keys [keys] Check an API Key
+  [description] Checks the validity and returns the key type for the provided api_key . Has a default rate limit of 100ms. The key is provided using any of the three ways to present an api_key .
+  [header:Request-Headers]
+    - X-API-Key (String): Your PurpleAir API key.
   [success:Key Info]
     - api_key_type (String): The api_key type. UNKNOWN : The key type is unknown. Contact PurpleAir. READ : A key that works for requests requiring a READ key. Used for API requests that read data. WRITE : A key that works for requests requiring a WRITE key. Used for API requests that modify data. READ_DISABLED : A read key that was administratively disabled. If your key is returning this type, please contact PurpleAir. WRITE_DISABLED : A write key that was administratively disabled. If your key is returning this type, please contact PurpleAir.
 
 ## GET /organization [organization] Get Organization Data
+  [description] Retrieves information for the organization containing the provided api_key . Has a default rate limit of 1000ms (1 second).
+  [header:Header]
+    - X-API-Key (String): Your PurpleAir API READ key.
   [success:Organization Info]
     - organization_id (String): A unique identifier for the organization represented in hexadecimal.
     - organization_name (String): The organization's name. This can be changed in the Developer Dashboard .
@@ -201,6 +278,9 @@ PurpleAir API v1.0.15 - API - PurpleAir
     - consumption_rate (Number): Estimated points consumption per day.
 
 ## GET /sensors [sensors] Get Sensors Data
+  [description] Retrieves a list with the latest data from multiple sensors. Has a default rate limit of 500ms. By default, data for every public sensor is returned. When making repeated queries, it's recommended to use modified_since to only obtain new data.
+  [header:Header]
+    - X-API-Key (String): Your PurpleAir API READ key.
   [parameter:Parameter]
     - fields (String): The 'Fields' parameter specifies which 'sensor data fields' to include in the response. It accepts a comma-separated list of field names, optionally with per-field formatting options. For descriptions of individual fields, please see the ' sensor data fields ' section. Station information and status fields: name , icon , model , hardware , location_type , private , latitude , longitude , altitude , position_rating , led_brightness , firmware_version , firmware_upgrade , rssi , uptime , pa_latency , memory , last_seen , last_modified , date_created , channel_state , channel_flags , channel_flags_manual , channel_flags_auto , confidence , confidence_manual , confidence_auto Environmental fields: humidity , humidity_a , humidity_b , temperature , temperature_a , temperature_b , pressure , pressure_a , pressure_b Miscellaneous fields: voc , voc_a , voc_b , ozone1 , analog_input PM1.0 fields: pm1.0 , pm1.0_a , pm1.0_b , pm1.0_atm , pm1.0_atm_a , pm1.0_atm_b , pm1.0_cf_1 , pm1.0_cf_1_a , pm1.0_cf_1_b PM2.5 fields: pm2.5_alt , pm2.5_alt_a , pm2.5_alt_b , pm2.5 , pm2.5_a , pm2.5_b , pm2.5_atm , pm2.5_atm_a , pm2.5_atm_b , pm2.5_cf_1 , pm2.5_cf_1_a , pm2.5_cf_1_b PM2.5 pseudo (simple running) average fields: pm2.5_10minute , pm2.5_10minute_a , pm2.5_10minute_b , pm2.5_30minute , pm2.5_30minute_a , pm2.5_30minute_b , pm2.5_60minute , pm2.5_60minute_a , pm2.5_60minute_b , pm2.5_6hour , pm2.5_6hour_a , pm2.5_6hour_b , pm2.5_24hour , pm2.5_24hour_a , pm2.5_24hour_b , pm2.5_1week , pm2.5_1week_a , pm2.5_1week_b PM10.0 fields: pm10.0 , pm10.0_a , pm10.0_b , pm10.0_atm , pm10.0_atm_a , pm10.0_atm_b , pm10.0_cf_1 , pm10.0_cf_1_a , pm10.0_cf_1_b Visibility fields: scattering_coefficient , scattering_coefficient_a , scattering_coefficient_b , deciviews , deciviews_a , deciviews_b , visual_range , visual_range_a , visual_range_b Particle count fields: 0.3_um_count , 0.3_um_count_a , 0.3_um_count_b , 0.5_um_count , 0.5_um_count_a , 0.5_um_count_b , 1.0_um_count , 1.0_um_count_a , 1.0_um_count_b , 2.5_um_count , 2.5_um_count_a , 2.5_um_count_b , 5.0_um_count , 5.0_um_count_a , 5.0_um_count_b , 10.0_um_count 10.0_um_count_a , 10.0_um_count_b Obsolete: Thingspeak is no longer used to store data, so the following fields are no longer relevant. ThingSpeak fields, used to retrieve data from api.thingspeak.com: primary_id_a , primary_key_a , secondary_id_a , secondary_key_a , primary_id_b , primary_key_b , secondary_id_b , secondary_key_b Configurable Decimal Places You can control how many decimal places are returned for each numeric field by using the syntax: fieldname|dN , where N is the maximum number of decimal places to include. For example, if pm2.5_atm_a is recorded as 3.23 : Requested Field Returned Value pm2.5_atm_a|d0 3 pm2.5_atm_a|d1 3.2 pm2.5_atm_a|d2 3.23 pm2.5_atm_a|d3 3.23 Note: No trailing zeros are added if the requested number of decimal places exceeds those present in the stored value. Requesting pm2.5_atm_a|d3 in the table above returns 3.23 rather than 3.230 , because 3.23 is the actual value stored in the database. As decimal places are configurable per field , varying precision levels can be applied to different fields in the same request: fields=temperature|d1,pm2.5_atm_a|d2,pm2.5_atm_b|d0
     - location_type (Number): The location_type of the sensors. Possible values are: 0 = Outside or 1 = Inside.
@@ -275,8 +355,23 @@ PurpleAir API v1.0.15 - API - PurpleAir
     - channel_flags_auto (String[]): the same as channel_flags , but only reflects downgrades set automatically by PurpleAir systems.
     - channel_flags_manual (String[]): the same as channel_flags , but only reflects downgrades manually set by PurpleAir.
     - data (Object): An array of comma separated values, described by the fields array. Always use the item index from the desired fields value to lookup the correct data column since the order may change as columns are included or excluded.
+  [error:Error 4xx]
+    - InvalidDataReadKeyError (400): An invalid sensor data read_key was provided. Each sensor has its own, unique data read_key. This key is usually 16 characters long.
+    - InvalidParameterValueError (400): A provided parameter value was not valid. The error message will include the offending parameter name.
+    - MissingFieldsParameterError (400): Missing &quot;fields&quot; parameter.
+    - InvalidShowValueError (400): Show values should be integers separated by commas.
+    - InvalidLocationTypeError (400): Invalid location type. Permitted values are 0 = outside, 1 = inside.
+    - InvalidModifiedSinceError (400): Invalid modified since value. Expected a number with type Long.
+    - InvalidMaxAgeError (400): Max age must be a number.
+    - InvalidCfError (400): cf must be a number.
+    - InvalidFieldValueError (400): A provided field &lt;name&gt; was not found.
+    - InvalidBoundingBoxError (400): The bounding box is missing a point. Both NW and SE lat/lng co-ordinates should be provided.
+    - NotFoundError (404): Cannot find a sensor with the provided parameters. Check that the provided sensor_index is correct. If the sensor is privately registered, you must supply proper authentication (typically the sensor's private read_key ).
 
 ## GET /sensors/:sensor_index [sensors] Get Sensor Data
+  [description] Retrieves the latest data of a single sensor matching the provided sensor_index . Has a default rate limit of 100ms. Because the latest data is always returned, repeated calls for the same sensor will receive the same data until that sensor next reports in. To determine when returned data was reported, the last_seen field can be requested.
+  [header:Header]
+    - X-API-Key (String): Your PurpleAir API READ key.
   [parameter:Parameter]
     - sensor_index (Integer): The sensor_index as found in the JSON for this specific sensor.
     - read_key (String): This read_key is required for private devices. It is separate to the api_key and each sensor has its own read_key. Submit multiple keys by separating them with a comma ( , ) character for example: key-one,key-two,key-three .
@@ -340,8 +435,16 @@ PurpleAir API v1.0.15 - API - PurpleAir
     - time_stamp (Long): The UNIX time stamp for when the response was generated by the server.
     - data_time_stamp (Long): The UNIX time stamp for when data was loaded from the database. The response's data is current up until the data_time_stamp , which can be up to 30 seconds behind the response's time_stamp
     - sensor (Object): A JSON object with name value pairs representing the sensor's last known state for fields requested in the fields parameter. See the 'Sensor data fields' section below for a lsit of possible values.
+  [error:Error 4xx]
+    - InvalidParameterValueError (400): A provided parameter value was not valid. The error message will include the offending parameter name.
+    - InvalidDataReadKeyError (400): An invalid sensor data read_key was provided. Each sensor has its own, unique data read_key. This key is usually 16 characters long.
+    - InvalidFieldValueError (400): A provided field &lt;name&gt; was not found.
+    - NotFoundError (404): Cannot find a sensor with the provided parameters. Check that the provided sensor_index is correct. If the sensor is privately registered, you must supply proper authentication (typically the sensor's private read_key ).
 
 ## GET /sensors/:sensor_index/history [sensors] Get Sensor History
+  [description] Retrieves the latest history of a single sensor matching the provided sensor_index . Has a default rate limit of 1000ms (1 second). When using only a single start_timestamp or end_timestamp , the maximum amount of data will be returned (dependent on the provided average ). If a smaller amount of data is needed, supplying both timestamp parameters is recommended to conserve points.
+  [header:Header]
+    - X-API-Key (String): Your PurpleAir API READ key.
   [parameter:Parameter]
     - sensor_index (Integer): The sensor_index as found in the JSON for this specific sensor.
     - read_key (String): This read_key is required for private devices. It is separate to the api_key and each sensor has its own read_key. Submit multiple keys by separating them with a comma ( , ) character for example: key-one,key-two,key-three .
@@ -376,8 +479,20 @@ PurpleAir API v1.0.15 - API - PurpleAir
     - end_timestamp (Long): The UNIX time stamp used in the API request.
     - average (Integer): The average parameter used in the API request.
     - data (Object): An array of comma separated values, described by the fields array. Always use the item index from the desired fields value to lookup the correct data column since the order may change as columns are included or excluded.
+  [error:Error 4xx]
+    - MissingRequiredParameterError (400): A required parameter value was not provided. The error message will include the missing parameter name.
+    - InvalidParameterValueError (400): A provided parameter value was not valid. The error message will include the offending parameter name.
+    - InvalidDataReadKeyError (400): An invalid sensor data read_key was provided. Each sensor has its own, unique data read_key. This key is usually 16 characters long.
+    - InvalidFieldValueError (400): A provided field &lt;name&gt; was not found.
+    - InvalidAverageError (400): A provided average &lt;value&gt; was not valid.
+    - InvalidTimestampError (400): A provided timestamp value &lt;name&gt; was not valid.
+    - InvalidTimestampSpanError (400): A provided timestamp span was not valid. See the specific error message for more details.
+    - NotFoundError (404): Cannot find a sensor with the provided parameters. Check that the provided sensor_index is correct. If the sensor is privately registered, you must supply proper authentication (typically the sensor's private read_key ).
 
 ## GET /sensors/:sensor_index/history/csv [sensors] Get Sensor History (CSV)
+  [description] Behaves the same as Get Sensor History but provides data in CSV format rather than JSON . Has a default rate limit of 1000ms (1 second).
+  [header:Header]
+    - X-API-Key (String): Your PurpleAir API READ key.
   [parameter:Parameter]
     - sensor_index (Integer): The sensor_index as found in the JSON for this specific sensor.
     - read_key (String): This read_key is required for private devices. It is separate to the api_key and each sensor has its own read_key. Submit multiple keys by separating them with a comma ( , ) character for example: key-one,key-two,key-three .
@@ -391,6 +506,9 @@ PurpleAir API v1.0.15 - API - PurpleAir
     - data (String[]): An array of comma separated values, described by the headers array. The data will include the sensor_index used in calls to GetSensorHistory or the group_id and member_id used in calls to GetMemberHistory . Please see &quot;Get Sensor History&quot; section for a list of data fields and their meanings.
 
 ## GET /sensors [welcome] Using API Keys
+  [description] API keys are required to interact with the PurpleAir API, and must be included in every API request. Creating API Keys The first step to obtaining API keys is creating an account on the Developer Dashboard by logging in with a Google or Google-Associated email. If using a Google or Google-Associated email is not an option, send an email to contact@purpleair.com for assistance. Among other things, the dashboard allows you to: Create and manage your API keys. Monitor API usage by points consumed, data used, or number of calls made. Examine logs for your calls using the Logs Explorer. View your current points balance and purchase additional points. When creating an API key, you must select its type. There are two types of keys: READ keys are used when reading entries with a GET request. WRITE keys are used when creating and deleting groups or group members with POST or DELETE request. Supplying the wrong type of API key in your requests will result in an ApiKeyTypeMismatchError . Using API Keys Every API request must include your API key. You can do so using one of three ways: As an HTTP-Header * Preferred. As a QueryString parameter in the URL. Included in the JSON body of a POST request. Each endpoint has a section labeled "Send a Sample Request," which allows you to quickly test out an endpoint. Try using the documentation below to send a request to "Check an API Key" and "Get Organization Data" with your newly created API read key. Making Successful Requests Rate Limiting To protect the API, keys are rate limited. This means that there is a maximum rate at which the server will accept your requests. Exceeding the rate limit by sending requests too quickly will result in a RateLimitExceededError . The maximum rate you can send requests depends on which endpoint you are querying. This is listed in each endpoint's description as the 'default rate limit.' As performance improvements are made to the API, default rate limits may be adjusted to enable more frequent requests. PurpleAir can adjust rate limiting per API key. If default rate limits impact your use case, please send an email to contact@purpleair.com for assistance. Frequent Problems and Troubleshooting Ensure your API request is properly formatted. Failing to do so may result in an error being returned or unexpected behavior. Your organization account must have the neccessary amount of API points for each request you send. Your organization starts with 1 million free points to help you get started. Free points are available for sensor owners as described in our API Points for Sensor Owners community article. Additional points are available for purchase with more details found in our API Pricing community article. If you send requests too quickly, you will receive a RateLimitExceededError . If you have any problems, the Developer Dashboard's Logs Explorer can be used to examine requests you've sent and errors encountered. You can also create a community post at https://community.purpleair.com/c/data/api/ for assistance from PurpleAir and other community members.
+  [header:HTTP Header Parameter]
+    - X-API-Key (String): Your PurpleAir API key.
   [parameter:QueryString or JSON Parameters]
     - api_key (): Your PurpleAir API key.
   [success:Common fields in JSON responses]
@@ -401,3 +519,22 @@ PurpleAir API v1.0.15 - API - PurpleAir
     - Content-Type (String): Any request with a JSON body must include this header with a value of application/json .
   [success:Sending Parameters]
     - parameter_name (VariableType): A detailed description of the parameter.
+  [error:Error 4xx]
+    - MissingJsonPayloadError (415): Content-Type: application/json header present but no JSON payload was found.
+    - InvalidJsonPayloadError (400): Content-Type: application/json header present and JSON payload could not be parsed.
+    - NotFoundError (404): Cannot find a sensor with the provided parameters. Check that the provided sensor_index is correct. If the sensor is privately registered, you must supply proper authentication (typically the sensor's private read_key ).
+    - RequiresHttpsError (403): HTTPS is required to access this service.
+    - UnsupportedRequestMethodError (405): The requested HTTP method is not supported by the URL. It is unlikely that trying again will make any difference.
+    - PaymentRequiredError (402): Insufficient points. Additional points can be purchased by logging in to the Developer Dashboard . Sensor owners can get points to query their sensor for free, with more information available here .
+    - InvalidRequestUrlError (400): The url used in the request was invalid. Please check it and try again.
+    - DataInitializingError (200): The requested data is unavailable while the server is loading. Inspect the response's description field for retry guidance.
+  [error:Key Errors]
+    - ApiKeyMissingError (403): No API key was found in the request.
+    - ApiKeyTypeMismatchError (403): The provided key was of the wrong type ( READ or WRITE ).
+    - ApiKeyInvalidError (403): The provided key was not valid.
+    - ApiKeyRestrictedError (403): The provided API key is restricted to certain hosts or referrers.
+    - ApiDisabledError (403): API calls to the provided endpoint are disabled for this key.
+    - InvalidTokenError (403): The provided token was not valid.
+    - RateLimitExceededError (429): API call limit exceeded. Try slowing down the rate of your API calls. Not all endpoints have the same rate limit, but sending requests at least one second apart will ensure you never encounter rate limiting.
+  [error:Project Errors]
+    - ProjectArchivedError (403): The project associated with this key is archived.
