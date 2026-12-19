@@ -38,6 +38,12 @@ describe("PurpleAirAPI", () => {
       const api = new PurpleAirReadAPI("test_read_key_123");
       expect(typeof api.request_sensor_history).toBe("function");
     });
+
+    test("should expose request_organization_data and request_check_api_key", () => {
+      const api = new PurpleAirReadAPI("test_read_key_123");
+      expect(typeof api.request_organization_data).toBe("function");
+      expect(typeof api.request_check_api_key).toBe("function");
+    });
   });
 
   describe("PurpleAirWriteAPI", () => {
