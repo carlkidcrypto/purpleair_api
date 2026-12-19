@@ -135,7 +135,18 @@ ACCEPTED_FIELD_NAMES_DICT = {
     "10.0_um_count": 0.0,
     "10.0_um_count_a": 0.0,
     "10.0_um_count_b": 0.0,
+    # Visibility / haze fields (light scattering, deciviews, visual range):
+    "scattering_coefficient": 0.0,
+    "scattering_coefficient_a": 0.0,
+    "scattering_coefficient_b": 0.0,
+    "deciviews": 0.0,
+    "deciviews_a": 0.0,
+    "deciviews_b": 0.0,
+    "visual_range": 0.0,
+    "visual_range_a": 0.0,
+    "visual_range_b": 0.0,
     # ThingSpeak fields, used to retrieve data from api.thingspeak.com:
+    # NOTE: Marked obsolete by PurpleAir API as of 2026-12-19 ("Thingspeak is no longer used to store data"). Verify before deleting.
     "primary_id_a": 0,
     "primary_key_a": "",
     "secondary_id_a": 0,
