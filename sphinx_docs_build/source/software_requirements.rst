@@ -312,8 +312,11 @@ or errors via ``gh aw compile``.
 [QUAL-06] The codebase shall pass SonarQube Cloud Quality Gate standards on new code (zero bugs, zero
 vulnerabilities, security rating A, and new code duplication <= 3%).
 
-[QUAL-07] Documentation directories (``docs/**``, ``sphinx_docs_build/**``) and language test directories
-(``*/tests/**``) shall be excluded from SonarQube copy-paste detection via root ``.sonarcloud.properties``.
+[QUAL-07] Generated documentation (``docs/**``, ``sphinx_docs_build/**``),
+workflow configs (``.github/**``), and generated SWIG outputs shall be
+excluded from SonarQube analysis and copy-paste detection via root
+``.sonarcloud.properties``, while tests and ``release_tools/**`` remain
+analyzed as first-class code.
 
 Documentation
 ~~~~~~~~~~~~~
@@ -392,8 +395,10 @@ environment.
 
 [CICD-11] The package versioning and release automation shall follow
 SemVer-compliant Calendar Versioning (CalSemVer) using ``YYYY.M.D`` for stable
-releases and ``YYYY.M.DaN`` for pre-releases, omitting leading zeroes in date
-components to guarantee compatibility with PEP 440 and SemVer standards.
+releases and ``YYYY.M.DaN``/``bN``/``rcN`` for pre-releases via the
+``release_tools/release.sh`` shim delegating to
+``carlkidcrypto/shared-workflows/scripts/bump_version.py``, omitting leading
+zeroes in date components for PEP 440 and SemVer compatibility.
 
 [CICD-12] Automated multi-language test workflows (Python, JavaScript, Go,
 and C#) shall generate standardized code coverage reports and upload them to
@@ -403,11 +408,16 @@ and tracked via separate components (``python_code``, ``javascript_code``,
 ``go_code``).
 
 [CICD-13] WinGet distribution workflow (``build_and_publish_to_winget.yml``)
-shall generate package manifests via ``tools/generate_winget_manifest.py`` and
-gracefully handle missing submission credentials with clear diagnostic notices.
+shall delegate manifest generation and submission to
+``carlkidcrypto/shared-workflows/.github/workflows/reusable_winget_publish.yml``
+and gracefully handle missing credentials with clear diagnostic notices.
 
 [CICD-14] NuGet distribution workflow (``build_and_publish_to_nuget.yml``)
 shall pack the C# package in a caller-side job (``permissions: id-token: write``,
 ``contents: read``, ``packages: write``) and authenticate to NuGet.org via OIDC
 Trusted Publishing (``NuGet/login@v1``) with duplicate-package skipping and
 GitHub Packages publishing, preserving the caller ``job_workflow_ref`` claim.
+
+[CICD-15] Go distribution workflow (``build_and_publish_to_go.yml``) shall
+delegate Go binding verification, packaging, and proxy warming to
+``carlkidcrypto/shared-workflows/.github/workflows/reusable_go_publish.yml``.
