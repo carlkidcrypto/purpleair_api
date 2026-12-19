@@ -4,7 +4,7 @@
     <RollForward>Major</RollForward>
     <RootNamespace>PurpleAirAPI</RootNamespace>
     <AssemblyName>PurpleAirAPI</AssemblyName>
-    <Version>2026.12.16-beta.0</Version>
+    <Version>2026.12.19</Version>
     <Authors>Carlos Santos</Authors>
     <Description>PurpleAir API C# bindings with C++ backend</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
