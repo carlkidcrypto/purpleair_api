@@ -41,6 +41,41 @@ namespace PurpleAirAPI.Tests
             var api = new PurpleAirReadAPI("test_read_key_123");
             Assert.NotNull(api);
         }
+
+        [Fact]
+        public void TestGroupsReadMethodsExist()
+        {
+            var readType = typeof(PurpleAirReadAPI);
+            Assert.NotNull(readType.GetMethod("request_group_detail_data"));
+            Assert.NotNull(readType.GetMethod("request_group_list_data"));
+            Assert.NotNull(
+                readType.GetMethod(
+                    "request_member_data",
+                    new[] { typeof(int), typeof(int), typeof(string) }
+                )
+            );
+            Assert.NotNull(
+                readType.GetMethod(
+                    "request_member_historic_data",
+                    new[]
+                    {
+                        typeof(int),
+                        typeof(int),
+                        typeof(string),
+                        typeof(string),
+                        typeof(int),
+                        typeof(int),
+                        typeof(int),
+                        typeof(bool),
+                    }
+                )
+            );
+            Assert.NotNull(
+                readType.GetMethod("request_members_data", new[] { typeof(int), typeof(string) })
+            );
+            Assert.NotNull(readType.GetMethod("request_organization_data"));
+            Assert.NotNull(readType.GetMethod("request_check_api_key"));
+        }
     }
 
     public class PurpleAirWriteAPITests
@@ -64,6 +99,17 @@ namespace PurpleAirAPI.Tests
         {
             var api = new PurpleAirWriteAPI("test_write_key_123");
             Assert.NotNull(api);
+        }
+
+        [Fact]
+        public void TestGroupsWriteMethodsAndValidation()
+        {
+            var api = new PurpleAirWriteAPI("test_write_key_123");
+            var writeType = typeof(PurpleAirWriteAPI);
+            Assert.NotNull(writeType.GetMethod("post_create_group_data"));
+            Assert.NotNull(writeType.GetMethod("post_delete_group"));
+            Assert.NotNull(writeType.GetMethod("post_delete_member"));
+            Assert.Throws<ApplicationException>((Action)(() => api.post_create_group_member(1234)));
         }
     }
 

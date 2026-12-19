@@ -44,6 +44,15 @@ describe("PurpleAirAPI", () => {
       expect(typeof api.request_organization_data).toBe("function");
       expect(typeof api.request_check_api_key).toBe("function");
     });
+
+    test("should expose Groups read and member history methods", () => {
+      const api = new PurpleAirReadAPI("test_read_key_123");
+      expect(typeof api.request_group_detail_data).toBe("function");
+      expect(typeof api.request_group_list_data).toBe("function");
+      expect(typeof api.request_member_data).toBe("function");
+      expect(typeof api.request_member_historic_data).toBe("function");
+      expect(typeof api.request_members_data).toBe("function");
+    });
   });
 
   describe("PurpleAirWriteAPI", () => {
@@ -60,6 +69,15 @@ describe("PurpleAirAPI", () => {
     test("should have delete_member method", () => {
       const api = new PurpleAirWriteAPI("test_write_key_123");
       expect(typeof api.delete_member).toBe("function");
+    });
+
+    test("should expose Groups write methods and validate post_create_group_member params", () => {
+      const api = new PurpleAirWriteAPI("test_write_key_123");
+      expect(typeof api.post_create_group_data).toBe("function");
+      expect(typeof api.post_create_group_member).toBe("function");
+      expect(typeof api.post_delete_group).toBe("function");
+      expect(typeof api.post_delete_member).toBe("function");
+      expect(() => api.post_create_group_member(1234)).toThrow();
     });
   });
 
