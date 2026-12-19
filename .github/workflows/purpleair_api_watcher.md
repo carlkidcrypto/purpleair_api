@@ -83,6 +83,9 @@ def clean_html(s: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", s or "")).strip()
 
 lines = [f"PurpleAir API v{proj.get('version', 'unknown')} - {proj.get('title', '')}", ""]
+header_content = clean_html((proj.get("header") or {}).get("content", ""))
+if header_content:
+    lines.extend(["## Header / Changelog", header_content, ""])
 for ep in sorted(data, key=lambda e: (e.get("group", ""), e.get("url", ""), e.get("type", ""))):
     lines.append(f"## {ep.get('type', '').upper()} {ep.get('url', '')} [{ep.get('group', '')}] {ep.get('title', '')}")
     for sec_name in ("parameter", "success"):

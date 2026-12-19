@@ -129,8 +129,7 @@ def send_url_get_request(
 
                 if opt_param_count == 1:
                     request_url = (
-                        request_url
-                        + f"{first_optional_parameter_separator}{opt_param}={str(val)}"
+                        request_url + f"{first_optional_parameter_separator}{opt_param}={str(val)}"
                     )
 
                 elif opt_param_count >= 2:
@@ -154,8 +153,13 @@ def send_url_get_request(
     the_request_text_as_json = convert_requests_text_to_json(my_request.text)
 
     if verify_request_status_codes(my_request.status_code):
+        status_code = my_request.status_code
         my_request.close()
         del my_request
+        if isinstance(the_request_text_as_json, dict) and "error" in the_request_text_as_json:
+            raise PurpleAirAPIError(
+                f"""{status_code}: {the_request_text_as_json['error']} - {the_request_text_as_json.get('description', '')}"""
+            )
         return the_request_text_as_json
 
     else:
@@ -193,8 +197,13 @@ def send_url_post_request(request_url, api_key_to_use, json_post_parameters={}):
     the_request_text_as_json = convert_requests_text_to_json(my_request.text)
 
     if verify_request_status_codes(my_request.status_code):
+        status_code = my_request.status_code
         my_request.close()
         del my_request
+        if isinstance(the_request_text_as_json, dict) and "error" in the_request_text_as_json:
+            raise PurpleAirAPIError(
+                f"""{status_code}: {the_request_text_as_json['error']} - {the_request_text_as_json.get('description', '')}"""
+            )
         return the_request_text_as_json
 
     else:
@@ -230,8 +239,13 @@ def send_url_delete_request(request_url, api_key_to_use, json_post_parameters={}
     the_request_text_as_json = convert_requests_text_to_json(my_request.text)
 
     if verify_request_status_codes(my_request.status_code):
+        status_code = my_request.status_code
         my_request.close()
         del my_request
+        if isinstance(the_request_text_as_json, dict) and "error" in the_request_text_as_json:
+            raise PurpleAirAPIError(
+                f"""{status_code}: {the_request_text_as_json['error']} - {the_request_text_as_json.get('description', '')}"""
+            )
         return the_request_text_as_json
 
     else:
