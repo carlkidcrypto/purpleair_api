@@ -143,9 +143,7 @@ class PurpleAirReadAPI:
         :return dict | None: A python dictionary containing the payload response
         """
 
-        request_url = (
-            self._base_api_v1_request_string + "sensors/" + f"?fields={fields}"
-        )
+        request_url = self._base_api_v1_request_string + "sensors/" + f"?fields={fields}"
 
         # Add to the request_url string depending on what optional parameters are
         # passed in. Turn them into a dict of optional parameters
@@ -335,9 +333,7 @@ class PurpleAirReadAPI:
         :return dict | None: A dictionary containing the member data payload.
         """
 
-        request_url = (
-            self._base_api_v1_request_string + f"groups/{group_id}/members/{member_id}"
-        )
+        request_url = self._base_api_v1_request_string + f"groups/{group_id}/members/{member_id}"
 
         # Add to the request_url string depending on what optional parameters are
         # passed in. Turn them into a dict of optional parameters
@@ -360,6 +356,7 @@ class PurpleAirReadAPI:
         start_timestamp=None,
         end_timestamp=None,
         average=None,
+        csv_data_format=False,
     ):
         """
         A method to get a member's historic data from a group to which said member belongs.
@@ -382,6 +379,10 @@ class PurpleAirReadAPI:
         :param (optional) int average: The desired average in minutes. One of the following:
                                         0 (real-time), 10 (default if not specified), 30, 60, 360 (6 hour), 1440 (1 day), 10080 (1 week), 43200 (1 month), 525600 (1 year).
                                         The amount of data that can be returned in a single response depends on the average used. Time limits for each average are found in our looping API calls community article.
+
+        :param bool csv_data_format: Whether or not the data will be returned in CSV format or JSON format.
+                                     True queries ``/groups/{group_id}/members/{member_id}/history/csv``.
+                                     False queries ``/groups/{group_id}/members/{member_id}/history``.
 
         :param str fields: The 'Fields' parameter specifies which 'sensor data fields' to include in the response. Not all fields are available as history fields and we will be working to add more as time goes on. Fields marked with an asterisk (*) may not be available when using averages. It is a comma separated list with one or more of the following:
 
@@ -414,9 +415,11 @@ class PurpleAirReadAPI:
         :return dict | None: A dictionary containing the member historic data payload.
         """
 
+        history_url_portion = "/history/csv" if csv_data_format else "/history"
+
         request_url = (
             self._base_api_v1_request_string
-            + f"groups/{group_id}/members/{member_id}/history?fields={fields}"
+            + f"groups/{group_id}/members/{member_id}{history_url_portion}?fields={fields}"
         )
 
         # Add to the request_url string depending on what optional parameters are
@@ -514,8 +517,7 @@ class PurpleAirReadAPI:
         """
 
         request_url = (
-            self._base_api_v1_request_string
-            + f"groups/{group_id}/members?fields={fields}"
+            self._base_api_v1_request_string + f"groups/{group_id}/members?fields={fields}"
         )
 
         # Add to the request_url string depending on what optional parameters are

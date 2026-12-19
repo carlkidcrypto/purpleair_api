@@ -60,7 +60,9 @@ class PurpleAirReadAPITest(unittest.TestCase):
         """
 
         # Setup
-        fake_url_request = "https://api.purpleair.com/v1/sensors/1234?read_key=56789&fields=test1,test2,test3"
+        fake_url_request = (
+            "https://api.purpleair.com/v1/sensors/1234?read_key=56789&fields=test1,test2,test3"
+        )
 
         # Action and Expected Result
         with requests_mock.Mocker() as m:
@@ -88,9 +90,7 @@ class PurpleAirReadAPITest(unittest.TestCase):
                 text='{"test": 5}',
                 status_code=200,
             )
-            self.para.request_multiple_sensors_data(
-                fields="test1, test2, test3, test4, test5"
-            )
+            self.para.request_multiple_sensors_data(fields="test1, test2, test3, test4, test5")
 
     def test_request_multiple_sensors_data_with_some_optional_parameters(self):
         """
@@ -150,7 +150,9 @@ class PurpleAirReadAPITest(unittest.TestCase):
         """
 
         # Setup
-        fake_url_request = "https://api.purpleair.com/v1/sensors/1234/history?fields=name,field1,field2,etc"
+        fake_url_request = (
+            "https://api.purpleair.com/v1/sensors/1234/history?fields=name,field1,field2,etc"
+        )
 
         # Action and Expected Result
         with requests_mock.Mocker() as m:
@@ -170,7 +172,9 @@ class PurpleAirReadAPITest(unittest.TestCase):
         """
 
         # Setup
-        fake_url_request = "https://api.purpleair.com/v1/sensors/1234/history/csv?fields=name,field1,field2,etc"
+        fake_url_request = (
+            "https://api.purpleair.com/v1/sensors/1234/history/csv?fields=name,field1,field2,etc"
+        )
 
         # Action and Expected Result
         with requests_mock.Mocker() as m:
@@ -245,11 +249,28 @@ class PurpleAirReadAPITest(unittest.TestCase):
             )
             self.para.request_member_historic_data(4321, 1234, "name")
 
-    def test_request_members_data(self):
+    def test_request_member_historic_data_with_csv_data_format_true(self):
+        """
+        Test that we can request member historic CSV data with csv_data_format=True.
+        """
+
         # Setup
         fake_url_request = (
-            "https://api.purpleair.com/v1/groups/4321/members?fields=name"
+            "https://api.purpleair.com/v1/groups/4321/members/1234/history/csv?fields=name"
         )
+
+        # Action and Expected Result
+        with requests_mock.Mocker() as m:
+            m.get(
+                fake_url_request,
+                text='{"test": 500}',
+                status_code=200,
+            )
+            self.para.request_member_historic_data(4321, 1234, "name", csv_data_format=True)
+
+    def test_request_members_data(self):
+        # Setup
+        fake_url_request = "https://api.purpleair.com/v1/groups/4321/members?fields=name"
 
         # Action and Expected Result
         with requests_mock.Mocker() as m:
@@ -283,7 +304,9 @@ class PurpleAirReadAPITest(unittest.TestCase):
         """
 
         # Setup
-        fake_url_request = "https://api.purpleair.com/v1/groups/4321/members/1234?fields=name,temperature"
+        fake_url_request = (
+            "https://api.purpleair.com/v1/groups/4321/members/1234?fields=name,temperature"
+        )
 
         # Action and Expected Result
         with requests_mock.Mocker() as m:
@@ -400,9 +423,7 @@ class PurpleAirReadAPITest(unittest.TestCase):
         """
 
         # Setup
-        fake_url_request = (
-            "https://api.purpleair.com/v1/sensors/1234?fields=name,temperature"
-        )
+        fake_url_request = "https://api.purpleair.com/v1/sensors/1234?fields=name,temperature"
 
         # Action and Expected Result
         with requests_mock.Mocker() as m:
@@ -443,7 +464,9 @@ class PurpleAirReadAPITest(unittest.TestCase):
         """
 
         # Setup
-        fake_url_request = "https://api.purpleair.com/v1/sensors/?fields=name&modified_since=1700000000"
+        fake_url_request = (
+            "https://api.purpleair.com/v1/sensors/?fields=name&modified_since=1700000000"
+        )
 
         # Action and Expected Result
         with requests_mock.Mocker() as m:
