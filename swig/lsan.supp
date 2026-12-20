@@ -1,0 +1,6 @@
+# LeakSanitizer (LSan) suppression file for known third-party global allocations.
+# Tracks https://github.com/carlkidcrypto/purpleair_api/issues/614
+
+leak:libcurl
+leak:libssl
+leak:libcrypto
