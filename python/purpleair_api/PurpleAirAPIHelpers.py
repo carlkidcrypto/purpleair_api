@@ -91,6 +91,36 @@ def sanitize_sensor_data_from_paa(paa_return_data) -> dict:
     return paa_return_data
 
 
+def _handle_api_response(my_request):
+    """
+    Parse and validate an HTTP response from the PurpleAir API.
+
+    :param requests.Response my_request: The HTTP response object to inspect and close.
+
+    :return dict | None: The parsed JSON response as a dictionary.
+    :raises PurpleAirAPIError: If the status code is an error or an HTTP 200 JSON
+                               payload contains a top-level ``"error"`` key.
+    """
+    status_code = my_request.status_code
+    the_request_text_as_json = convert_requests_text_to_json(my_request.text)
+
+    if verify_request_status_codes(status_code):
+        my_request.close()
+        del my_request
+        if (
+            isinstance(the_request_text_as_json, dict)
+            and "error" in the_request_text_as_json
+        ):
+            raise PurpleAirAPIError(
+                f"""{status_code}: {the_request_text_as_json['error']} - {the_request_text_as_json.get('description', '')}"""
+            )
+        return the_request_text_as_json
+
+    raise PurpleAirAPIError(
+        f"""{status_code}: {the_request_text_as_json['error']} - {the_request_text_as_json['description']}"""
+    )
+
+
 def send_url_get_request(
     request_url,
     api_key_to_use=None,
@@ -151,17 +181,7 @@ def send_url_get_request(
     else:
         my_request = get(request_url)
 
-    the_request_text_as_json = convert_requests_text_to_json(my_request.text)
-
-    if verify_request_status_codes(my_request.status_code):
-        my_request.close()
-        del my_request
-        return the_request_text_as_json
-
-    else:
-        raise PurpleAirAPIError(
-            f"""{my_request.status_code}: {the_request_text_as_json['error']} - {the_request_text_as_json['description']}"""
-        )
+    return _handle_api_response(my_request)
 
 
 def send_url_post_request(request_url, api_key_to_use, json_post_parameters={}):
@@ -190,17 +210,7 @@ def send_url_post_request(request_url, api_key_to_use, json_post_parameters={}):
         debug_log(json_post_parameters)
         my_request = post(request_url, headers={"X-API-Key": str(api_key_to_use)})
 
-    the_request_text_as_json = convert_requests_text_to_json(my_request.text)
-
-    if verify_request_status_codes(my_request.status_code):
-        my_request.close()
-        del my_request
-        return the_request_text_as_json
-
-    else:
-        raise PurpleAirAPIError(
-            f"""{my_request.status_code}: {the_request_text_as_json['error']} - {the_request_text_as_json['description']}"""
-        )
+    return _handle_api_response(my_request)
 
 
 def send_url_delete_request(request_url, api_key_to_use, json_post_parameters={}):
@@ -227,14 +237,4 @@ def send_url_delete_request(request_url, api_key_to_use, json_post_parameters={}
     else:
         my_request = delete(request_url, headers={"X-API-Key": str(api_key_to_use)})
 
-    the_request_text_as_json = convert_requests_text_to_json(my_request.text)
-
-    if verify_request_status_codes(my_request.status_code):
-        my_request.close()
-        del my_request
-        return the_request_text_as_json
-
-    else:
-        raise PurpleAirAPIError(
-            f"""{my_request.status_code}: {the_request_text_as_json['error']} - {the_request_text_as_json['description']}"""
-        )
+    return _handle_api_response(my_request)

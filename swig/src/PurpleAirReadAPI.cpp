@@ -93,7 +93,8 @@ std::string PurpleAirReadAPI::request_sensor_history(
     int start_timestamp,
     int end_timestamp,
     int average,
-    const std::string& fields
+    const std::string& fields,
+    const std::string& privacy
 ) {
     std::string request_url = _base_api_v1_request_string + "sensors/" + 
                               std::to_string(sensor_index) + "/history";
@@ -111,6 +112,9 @@ std::string PurpleAirReadAPI::request_sensor_history(
     if (!fields.empty()) {
         optional_parameters_dict["fields"] = fields;
     }
+    if (!privacy.empty()) {
+        optional_parameters_dict["privacy"] = privacy;
+    }
 
     std::string first_optional_parameter_separator = "?";
     return send_url_get_request(
@@ -119,6 +123,16 @@ std::string PurpleAirReadAPI::request_sensor_history(
         first_optional_parameter_separator,
         optional_parameters_dict
     );
+}
+
+std::string PurpleAirReadAPI::request_organization_data() {
+    std::string request_url = _base_api_v1_request_string + "organization";
+    return send_url_get_request(request_url, _your_api_read_key);
+}
+
+std::string PurpleAirReadAPI::request_check_api_key() {
+    std::string request_url = _base_api_v1_request_string + "keys";
+    return send_url_get_request(request_url, _your_api_read_key);
 }
 
 } // namespace PurpleAirAPI

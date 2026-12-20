@@ -67,7 +67,8 @@ public:
      * @param start_timestamp Start timestamp
      * @param end_timestamp End timestamp
      * @param average Optional average period
-     * @param fields Optional fields to include
+     * @param fields Optional fields to include (supports |dN decimal precision)
+     * @param privacy Optional privacy mode ("auto" or "both", API v1.0.12+)
      * @return std::string Sensor history data as JSON string
      */
     std::string request_sensor_history(
@@ -76,8 +77,21 @@ public:
         int start_timestamp,
         int end_timestamp,
         int average = 0,
-        const std::string& fields = ""
+        const std::string& fields = "",
+        const std::string& privacy = ""
     );
+
+    /**
+     * @brief Retrieve organization metadata, remaining points, and consumption rate (GET /v1/organization, API v1.0.13+)
+     * @return std::string Organization data as JSON string
+     */
+    std::string request_organization_data();
+
+    /**
+     * @brief Check validity and key type of the configured API key (GET /v1/keys)
+     * @return std::string API key info as JSON string
+     */
+    std::string request_check_api_key();
 
     virtual ~PurpleAirReadAPI() = default;
 };

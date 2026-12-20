@@ -21,6 +21,21 @@ void debug_log(const std::string& msg);
 bool verify_request_status_codes(int status_code);
 
 /**
+ * @brief Check whether a JSON response body contains a PurpleAir API error object
+ *        (e.g. HTTP 200 DataInitializingError introduced in PurpleAir API v1.2.2).
+ * @param response_body Raw HTTP response body
+ * @return true if the payload is a JSON object containing an "error" field
+ */
+bool has_api_error_payload(const std::string& response_body);
+
+/**
+ * @brief Return the canonical list of accepted PurpleAir sensor data field names
+ *        (including visibility/haze fields: scattering_coefficient, deciviews, visual_range).
+ * @return std::vector<std::string> Accepted sensor field names
+ */
+std::vector<std::string> get_accepted_field_names();
+
+/**
  * @brief Convert text to JSON string (simplified for C++)
  * @param text Text to convert
  * @return std::string JSON string

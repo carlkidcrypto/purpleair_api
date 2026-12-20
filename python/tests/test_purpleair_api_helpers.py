@@ -566,6 +566,70 @@ class PurpleAirAPIHelpersTest(unittest.TestCase):
             )
         self.assertEqual(result, {"stripped": True})
 
+    def test_send_url_get_request_http_200_data_initializing_error(self):
+        """
+        Test that HTTP 200 responses containing an 'error' field (e.g. DataInitializingError in API v1.2.2)
+        raise PurpleAirAPIError instead of returning the error payload as sensor data.
+        """
+        url = "https://api.purpleair.com/v1/sensors/1234"
+        with requests_mock.Mocker() as m:
+            m.get(
+                url,
+                text='{"api_version": "V1.2.2", "error": "DataInitializingError", "description": "Retry in 30 seconds."}',
+                status_code=200,
+            )
+            with self.assertRaises(PurpleAirAPIError) as ctx:
+                send_url_get_request(request_url=url, api_key_to_use="testkey")
+        self.assertIn("DataInitializingError", str(ctx.exception))
+
+    def test_send_url_get_request_rate_limit_429_and_method_405(self):
+        """
+        Test that HTTP 429 (RateLimitExceededError) and 405 (UnsupportedRequestMethodError)
+        are recognized error codes and raise PurpleAirAPIError with parsed error details.
+        """
+        url = "https://api.purpleair.com/v1/sensors/1234"
+        with requests_mock.Mocker() as m:
+            m.get(
+                url,
+                text='{"error": "RateLimitExceededError", "description": "Slow down"}',
+                status_code=429,
+            )
+            with self.assertRaises(PurpleAirAPIError) as ctx:
+                send_url_get_request(request_url=url, api_key_to_use="testkey")
+        self.assertIn("RateLimitExceededError", str(ctx.exception))
+        self.assertFalse(verify_request_status_codes(405))
+        self.assertFalse(verify_request_status_codes(429))
+
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_send_url_post_request_http_200_data_initializing_error(self):
+        """
+        Test that HTTP 200 JSON responses containing an 'error' key on POST raise PurpleAirAPIError
+        (PurpleAir API v1.2.2 DataInitializingError).
+        """
+        with requests_mock.Mocker() as m:
+            m.post(
+                "https://fakeurl.com",
+                text='{"api_version": "V1.2.2", "error": "DataInitializingError", "description": "Retry in 5 seconds"}',
+                status_code=200,
+            )
+            with self.assertRaises(PurpleAirAPIError) as ctx:
+                send_url_post_request("https://fakeurl.com", "1234", {"name": "test"})
+            self.assertIn("DataInitializingError", str(ctx.exception))
+
+    def test_send_url_delete_request_http_200_data_initializing_error(self):
+        """
+        Test that HTTP 200 JSON responses containing an 'error' key on DELETE raise PurpleAirAPIError
+        (PurpleAir API v1.2.2 DataInitializingError).
+        """
+        with requests_mock.Mocker() as m:
+            m.delete(
+                "https://fakeurl.com",
+                text='{"api_version": "V1.2.2", "error": "DataInitializingError", "description": "Retry in 5 seconds"}',
+                status_code=200,
+            )
+            with self.assertRaises(PurpleAirAPIError) as ctx:
+                send_url_delete_request("https://fakeurl.com", "1234")
+            self.assertIn("DataInitializingError", str(ctx.exception))

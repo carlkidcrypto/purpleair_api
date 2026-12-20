@@ -23,7 +23,7 @@ class PurpleAirLocalAPI extends purpleairapi_base.PurpleAirLocalAPI {
   }
 }
 
-// Export the classes
+// Export the classes and helper functions
 module.exports = {
   PurpleAirReadAPI: purpleairapi_base.PurpleAirReadAPI,
   PurpleAirWriteAPI: purpleairapi_base.PurpleAirWriteAPI,
@@ -31,4 +31,7 @@ module.exports = {
   PurpleAirAPIError: purpleairapi_base.PurpleAirAPIError,
   StringMap: purpleairapi_base.StringMap,
   StringVector: purpleairapi_base.StringVector,
+  verify_request_status_codes: purpleairapi_base.verify_request_status_codes,
+  has_api_error_payload: purpleairapi_base.has_api_error_payload,
+  get_accepted_field_names: purpleairapi_base.get_accepted_field_names,
 };

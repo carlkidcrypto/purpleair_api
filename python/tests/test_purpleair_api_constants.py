@@ -67,10 +67,20 @@ class PurpleAirAPIConstantsTest(unittest.TestCase):
             "longitude": 0.0,
             "humidity": 0,
             "temperature": 0,
+            "scattering_coefficient": 0.0,
+            "deciviews": 0.0,
+            "visual_range": 0.0,
         }
         for field, expected_value in expected_fields.items():
             self.assertIn(field, ACCEPTED_FIELD_NAMES_DICT)
             self.assertEqual(ACCEPTED_FIELD_NAMES_DICT[field], expected_value)
+
+    def test_error_codes_include_405_and_429(self):
+        """
+        Test that ERROR_CODES_LIST includes 405 (UnsupportedRequestMethodError) and 429 (RateLimitExceededError).
+        """
+        self.assertIn(405, ERROR_CODES_LIST)
+        self.assertIn(429, ERROR_CODES_LIST)
 
 
 if __name__ == "__main__":
