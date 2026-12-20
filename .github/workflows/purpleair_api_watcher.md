@@ -167,12 +167,12 @@ Keep Python and C++17 SWIG in 1:1 parity for every actionable change:
 
 **Tests & local verification**:
 - Add/update unit tests in `python/tests/`, `javascript/tests/purpleairapi.test.js`, `csharp/tests/PurpleAirAPITests.cs`, and `go/tests/purpleairapi_test.go`.
-- Format changed Python files with Black (`--line-length 100`) and run `pytest` on modified Python tests:
+- Format changed Python files with Black (default line length) and run `pytest` on modified Python tests:
   ```bash
   if ! command -v black >/dev/null 2>&1; then
     python3 -m pip install --quiet black
   fi
-  black --line-length 100 python/purpleair_api/ python/tests/
+  black python/purpleair_api/ python/tests/
   PYTHONPATH=python python3 -m pytest python/tests/test_purpleair_api_constants.py python/tests/test_purpleair_api_helpers.py python/tests/test_purpleair_read_api.py -q || true
   ```
 - If `g++` is installed, syntax-check modified C++17 files with `g++ -std=c++17 -Wall -Wextra -Iswig/include -c ...`. If `swig` is installed, verify wrapper generation against `swig/interface/purpleairapi_base.i` and `swig/interface/purpleairapi_go.i`.
@@ -204,5 +204,5 @@ PR body must include:
 - Never run `git add -A` or `git add .`; always stage only modified target files explicitly.
 - If `api_project.json` or `api_data.json` is unreachable or returns an error, stop without modifying any files.
 - If no actionable code changes are found, still update the snapshot file if the page content changed, but do not open a PR solely for the snapshot update — commit it to the automation branch silently.
-- Keep all Python code Black-formatted with line length 100.
+- Keep all Python code Black-formatted (default line length).
 - Always include the snapshot file update in the same PR as any code changes.
