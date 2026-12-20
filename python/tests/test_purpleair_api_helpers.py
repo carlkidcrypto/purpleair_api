@@ -603,3 +603,33 @@ class PurpleAirAPIHelpersTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_send_url_post_request_http_200_data_initializing_error(self):
+        """
+        Test that HTTP 200 JSON responses containing an 'error' key on POST raise PurpleAirAPIError
+        (PurpleAir API v1.2.2 DataInitializingError).
+        """
+        with requests_mock.Mocker() as m:
+            m.post(
+                "https://fakeurl.com",
+                text='{"api_version": "V1.2.2", "error": "DataInitializingError", "description": "Retry in 5 seconds"}',
+                status_code=200,
+            )
+            with self.assertRaises(PurpleAirAPIError) as ctx:
+                send_url_post_request("https://fakeurl.com", "1234", {"name": "test"})
+            self.assertIn("DataInitializingError", str(ctx.exception))
+
+    def test_send_url_delete_request_http_200_data_initializing_error(self):
+        """
+        Test that HTTP 200 JSON responses containing an 'error' key on DELETE raise PurpleAirAPIError
+        (PurpleAir API v1.2.2 DataInitializingError).
+        """
+        with requests_mock.Mocker() as m:
+            m.delete(
+                "https://fakeurl.com",
+                text='{"api_version": "V1.2.2", "error": "DataInitializingError", "description": "Retry in 5 seconds"}',
+                status_code=200,
+            )
+            with self.assertRaises(PurpleAirAPIError) as ctx:
+                send_url_delete_request("https://fakeurl.com", "1234")
+            self.assertIn("DataInitializingError", str(ctx.exception))

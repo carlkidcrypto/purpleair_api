@@ -121,12 +121,12 @@ describe("PurpleAirAPI", () => {
     test("should detect HTTP 200 DataInitializingError JSON payload", () => {
       expect(
         has_api_error_payload(
-          '{"api_version":"V1.2.2","error":"DataInitializingError","description":"Retry"}'
-        )
+          '{"api_version":"V1.2.2","error":"DataInitializingError","description":"Retry"}',
+        ),
       ).toBe(true);
       expect(has_api_error_payload('{"sensor":{"name":"ok"}}')).toBe(false);
       expect(has_api_error_payload("time_stamp,pm2.5\n1700000000,3.2\n")).toBe(
-        false
+        false,
       );
     });
 
