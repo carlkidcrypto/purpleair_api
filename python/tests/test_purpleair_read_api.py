@@ -245,6 +245,25 @@ class PurpleAirReadAPITest(unittest.TestCase):
             )
             self.para.request_member_historic_data(4321, 1234, "name")
 
+    def test_request_member_historic_data_with_csv_data_format_true(self):
+        """
+        Test that we can request member historic CSV data with csv_data_format=True.
+        """
+
+        # Setup
+        fake_url_request = "https://api.purpleair.com/v1/groups/4321/members/1234/history/csv?fields=name"
+
+        # Action and Expected Result
+        with requests_mock.Mocker() as m:
+            m.get(
+                fake_url_request,
+                text='{"test": 500}',
+                status_code=200,
+            )
+            self.para.request_member_historic_data(
+                4321, 1234, "name", csv_data_format=True
+            )
+
     def test_request_members_data(self):
         # Setup
         fake_url_request = (

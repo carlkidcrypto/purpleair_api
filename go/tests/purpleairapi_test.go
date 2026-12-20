@@ -127,3 +127,26 @@ func TestPurpleAirAPIHelpersV12Parity(t *testing.T) {
 		}
 	}
 }
+
+// TestPurpleAirGroupsAndCSVMethodsExist verifies compile-time presence of the
+// Groups read/write and CSV history methods on the SWIG-generated Go bindings.
+func TestPurpleAirGroupsAndCSVMethodsExist(t *testing.T) {
+	readAPI := purpleairapi.NewPurpleAirReadAPI("test_read_key_123")
+	defer purpleairapi.DeletePurpleAirReadAPI(readAPI)
+
+	_ = readAPI.Request_organization_data
+	_ = readAPI.Request_check_api_key
+	_ = readAPI.Request_group_detail_data
+	_ = readAPI.Request_group_list_data
+	_ = readAPI.Request_member_data
+	_ = readAPI.Request_member_historic_data
+	_ = readAPI.Request_members_data
+
+	writeAPI := purpleairapi.NewPurpleAirWriteAPI("test_write_key_123")
+	defer purpleairapi.DeletePurpleAirWriteAPI(writeAPI)
+
+	_ = writeAPI.Post_create_group_data
+	_ = writeAPI.Post_create_group_member
+	_ = writeAPI.Post_delete_group
+	_ = writeAPI.Post_delete_member
+}
