@@ -57,13 +57,13 @@ Three Device Types
 ------------------
 
 1. Air Quality Sensor (full) — ``to_air_quality_sensor()``
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Returns all available PurpleAir measurements as Matter clusters:
 
 
 .. list-table::
-   :widths: auto auto auto
+   :widths: auto
    :header-rows: 1
 
    * - PurpleAir field
@@ -152,7 +152,7 @@ AQI → Matter Rating Mapping
 
 
 .. list-table::
-   :widths: auto auto auto
+   :widths: auto
    :header-rows: 1
 
    * - AQI Range
@@ -188,7 +188,7 @@ complexity. This module encodes values as:
 
 
 .. list-table::
-   :widths: auto auto
+   :widths: auto
    :header-rows: 1
 
    * - Type
@@ -238,7 +238,7 @@ Matter Specification References
 
 
 .. list-table::
-   :widths: auto auto
+   :widths: auto
    :header-rows: 1
 
    * - Resource
@@ -271,6 +271,6 @@ Design Notes
   deterministic and testable without network access.
 - **API-compatible response format** — handles both bare ``{"sensor": {...}}`` and
   flat sensor dictionaries from the PurpleAir API.
-- **Tested** — see ``tests/test_matter.py`` for full coverage including EPA AQI boundary
+- **Tested** — see ``python/tests/test_purpleair_matter_converter.py`` for full coverage including EPA AQI boundary
   conditions and unit conversion accuracy.
 

@@ -113,9 +113,9 @@ Development Best Practices
 
 Never commit API keys or secrets (use environment variables or config files not in git)
 
-Follow Black code formatting (line length: 100, target: py310-py314)
+Follow Black code formatting (line length: 88, target: py311-py315)
 
-Run tests across Python 3.10-3.14 to ensure compatibility
+Run tests across Python 3.11-3.15 to ensure compatibility
 
 Update Sphinx documentation in `sphinx_docs_build/` when adding features
 
@@ -207,9 +207,9 @@ Configure your AI tool to follow project standards:
 
     {
       "python.formatting.provider": "black",
-      "python.formatting.blackArgs": ["--line-length", "100"],
+      "python.formatting.blackArgs": ["--line-length", "88"],
       "python.testing.unittestEnabled": true,
-      "python.testing.unittestArgs": ["-v", "-s", "./tests", "-p", "test_*.py"],
+      "python.testing.unittestArgs": ["-v", "-s", "./python/tests", "-p", "test_*.py"],
       "github.copilot.enable": {
         "python": true
       }
@@ -221,12 +221,12 @@ Configure your AI tool to follow project standards:
 .. code-block::
 
     This is a Python 3 project using pip and virtual environments.
-    - Follow Black formatting (line-length=100, target py310-py314)
+    - Follow Black formatting (line-length=88, target py311-py315)
     - Use try/except blocks with proper exception propagation
     - Avoid bare except clauses and sys.exit() in library code
-    - Run tests with: cd tests && coverage run -m unittest
+    - Run tests with: cd python/tests && coverage run -m unittest
     - Build docs with: cd sphinx_docs_build && make html
-    - Python version support: 3.10, 3.11, 3.12, 3.13, 3.14
+    - Python version support: 3.11, 3.12, 3.13, 3.14, 3.15
 
 
 ------------------------------------------------------------------------------
@@ -243,13 +243,14 @@ Essential Concepts
 
 .. code-block::
 
-    Ask: "I'm looking at the purpleair_api repository. Can you explain the purpose of each module in the purpleair_api/ directory and how they relate to each other?"
+    Ask: "I'm looking at the purpleair_api repository. Can you explain the purpose of each module in the python/purpleair_api/ directory and how they relate to each other?"
     
     Key insight: purpleair_api is organized into specialized modules:
     - PurpleAirAPI: Main API wrapper class
     - PurpleAirReadAPI: Read-only operations (get sensor data, etc.)
     - PurpleAirWriteAPI: Write operations (requires write API key)
     - PurpleAirLocalAPI: Local sensor communication
+    - PurpleAirMatterConverter: Matter 1.5.1 device type converter and EPA AQI calculator
     - PurpleAirAPIConstants: API endpoints and field definitions
     - PurpleAirAPIHelpers: Utility functions
     - PurpleAirAPIError: Custom exception classes
@@ -285,7 +286,7 @@ Navigating the Codebase with AI
     Ask: "I want to add support for a new API endpoint. Where should I look?"
     AI might suggest: Check PurpleAirReadAPI.py or PurpleAirWriteAPI.py depending on the operation
     
-    Then ask: "Explain the structure of the get_sensor_data method in PurpleAirReadAPI.py"
+    Then ask: "Explain the structure of the request_sensor_data method in PurpleAirReadAPI.py"
 
 
 **Understanding patterns:**
@@ -313,14 +314,14 @@ Example 1: Understanding How to Add a New API Endpoint
     # Ask AI: "Show me the structure of an existing API endpoint method"
     # Look at PurpleAirReadAPI.py or PurpleAirWriteAPI.py
     
-    # Ask AI: "Explain the get_sensor_data method implementation line by line"
+    # Ask AI: "Explain the request_sensor_data method implementation line by line"
 
 
 **Step 2 - Ask AI to draft your new method:**
 
 .. code-block::
 
-    Prompt: "PurpleAir added a new endpoint GET /v1/sensors/:sensor_id/history that returns historical data. Based on the pattern in get_sensor_data, draft the implementation for a get_sensor_history method."
+    Prompt: "PurpleAir added a new endpoint GET /v1/sensors/:sensor_id/history that returns historical data. Based on the pattern in request_sensor_data, draft the implementation for a get_sensor_history method."
 
 
 **Step 3 - Validate with AI:**
@@ -340,15 +341,15 @@ Example 1: Understanding How to Add a New API Endpoint
 .. code-block:: bash
 
     # Format with Black
-    python -m black purpleair_api/
+    python -m black python/
     
     # Run tests
-    cd tests
+    cd python/tests
     coverage run -m unittest
     coverage report
     
     # Build docs
-    cd ../sphinx_docs_build
+    cd ../../sphinx_docs_build
     make html
 
 
@@ -362,8 +363,8 @@ Example 2: Fixing a Python Exception
 .. code-block:: bash
 
     # Run your test and capture the error
-    python -m unittest tests.test_purpleair_read_api 2>&1 | clip  # Windows
-    python -m unittest tests.test_purpleair_read_api 2>&1 | pbcopy  # macOS
+    cd python && python -m unittest tests.test_purpleair_read_api 2>&1 | clip  # Windows
+    cd python && python -m unittest tests.test_purpleair_read_api 2>&1 | pbcopy  # macOS
 
 
 **Step 2 - Ask AI with context:**
@@ -395,13 +396,13 @@ Example 2: Fixing a Python Exception
 
     # Apply the fix
     # Format code
-    python -m black purpleair_api/
+    python -m black python/
     
     # Run specific test
-    python -m unittest tests.test_purpleair_read_api.TestClassName.test_method
+    cd python && python -m unittest tests.test_purpleair_read_api.TestClassName.test_method
     
     # Run all tests
-    cd tests && coverage run -m unittest
+    cd python/tests && coverage run -m unittest
 
 
 Example 3: Adding a Helper Function
@@ -453,5 +454,5 @@ Example 3: Adding a Helper Function
     coverage report
     
     # Update docs if needed
-    cd ../sphinx_docs_build
+    cd ../../sphinx_docs_build
     make html
