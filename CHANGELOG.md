@@ -1,7 +1,41 @@
-Last Updated: 2026-12-16 23:12:54 UTC
+Last Updated: 2026-12-20 02:33:51 UTC
 
 # Changelog
 
+<a name="v2026.12.19"></a>
+## [v2026.12.19](https://github.com/carlkidcrypto/purpleair_api/compare/v2026.12.16b0...v2026.12.19) (2026-12-19)
+
+### Changes
+
+#### Bug Fixes
+
+- fix(docs): update .github/README.md links to .github/AI_TOOLING.md ([#603](https://github.com/carlkidcrypto/purpleair_api/issues/603))
+- fix(docs): rename .github/README.md to .github/AI_TOOLING.md so GitHub renders root README.rst ([#602](https://github.com/carlkidcrypto/purpleair_api/issues/602))
+
+#### Documentation Updates
+
+- docs(readme): revamp README with project overview, multi-language matrix, and quick starts ([#601](https://github.com/carlkidcrypto/purpleair_api/issues/601))
+- docs: add versioned documentation for v2026.12.16b0 ([#594](https://github.com/carlkidcrypto/purpleair_api/issues/594))
+
+#### Features
+
+- feat(api): add Groups read/write & CSV history parity across Python and C++17 SWIG ([#606](https://github.com/carlkidcrypto/purpleair_api/issues/606))
+
+#### Maintenance
+
+- chore(aw): upgrade gh-aw to v1.4.8 and recompile agentic workflows ([#604](https://github.com/carlkidcrypto/purpleair_api/issues/604))
+- chore(release): bump version to 2026.12.19 and sync software requirements ([#600](https://github.com/carlkidcrypto/purpleair_api/issues/600))
+- chore(ci): bump shared-workflows to e3c8f17 and adopt reusable_go_publish ([#596](https://github.com/carlkidcrypto/purpleair_api/issues/596))
+
+#### Sync
+
+- [api-sync] Sync with PurpleAir API documentation 2026-12-19 ([#605](https://github.com/carlkidcrypto/purpleair_api/issues/605))
+
+#### Updates
+
+- [changelog] Update CHANGELOG.md ([#593](https://github.com/carlkidcrypto/purpleair_api/issues/593))
+
+---
 <a name="v2026.12.16b0"></a>
 ## [v2026.12.16b0](https://github.com/carlkidcrypto/purpleair_api/compare/v2026.12.10b0...v2026.12.16b0) (2026-12-16)
 
