@@ -1,5 +1,5 @@
 PurpleAir API - SWIG Core Library
-==================================
+=================================
 
 Core C++ implementation of the PurpleAir API with SWIG interface files for multi-language bindings.
 
@@ -46,7 +46,7 @@ If you want to use the C++ library directly:
    #include "PurpleAirAPI.h"
 
    int main() {
-       PurpleAirAPI::PurpleAirAPI api(your_api_read_key);
+       PurpleAirAPI::PurpleAirAPI api("your_api_read_key");
        std::string result = api.request_sensor_data(1234);
        return 0;
    }
@@ -57,11 +57,11 @@ Compile with (Meson recommended):
 
    meson setup builddir && ninja -C builddir
 
-Or manually with g++:
+Or manually with g++ (from the repository root; note that ``-lcurl`` must appear after the source files):
 
 .. code-block:: bash
 
-   g++ -std=c++17 -I./include -lcurl your_app.cpp swig/src/*.cpp
+   g++ -std=c++17 -I./swig/include your_app.cpp swig/src/*.cpp -lcurl
 
 ----
 
