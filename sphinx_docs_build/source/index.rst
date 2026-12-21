@@ -4,7 +4,7 @@
    contain the root `toctree` directive.
 
 Welcome to PurpleAirAPI's documentation!
-====================================================
+========================================
 
 PurpleAir API (PAA) is a Python 3 wrapper for the PurpleAir API, providing easy access to air quality sensor data.
 This package allows you to interact with PurpleAir sensors through their official API endpoints.
@@ -26,7 +26,7 @@ contact@purpleair.com with your first and last name.
 Requirements
 ~~~~~~~~~~~~
 
-* Python 3.10 or higher (supports Python 3.10, 3.11, 3.12, 3.13, and 3.14)
+* Python 3.11 or higher (supports Python 3.11, 3.12, 3.13, 3.14, and 3.15)
 * requests library
 
 Installation
@@ -39,8 +39,8 @@ Install via pip::
 Or clone from GitHub::
 
     git clone https://github.com/carlkidcrypto/purpleair_api.git
-    cd purpleair_api
-    pip install .
+    cd purpleair_api/python
+    python3 -m pip install .
 
 Quick Example
 ~~~~~~~~~~~~~

@@ -12,6 +12,7 @@ Directory Structure
    ├── Makefile           # Build automation for Unix-like systems
    ├── make.bat           # Build automation for Windows
    ├── requirements.txt   # Python dependencies for building docs
+   ├── landing/           # Versioned documentation landing page
    └── source/            # Documentation source files
        ├── conf.py        # Sphinx configuration
        ├── index.rst      # Main documentation page
@@ -35,17 +36,17 @@ Install the purpleair_api package in development mode (required for autodoc):
 
 .. code-block:: bash
 
-   cd ..
+   cd ../python
    python3 -m pip install -e .
 
 Building HTML Documentation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-To build the HTML documentation:
+To build the HTML documentation (treating warnings as errors, matching CI):
 
 .. code-block:: bash
 
-   make html
+   SPHINXOPTS="-W" make html
 
 The generated HTML files will be in ``../docs/html/``
 
@@ -113,7 +114,7 @@ Import Errors
 
 If you see import errors when building, ensure:
 
-1. The ``purpleair_api`` package is installed (``pip install -e ..``)
+1. The ``purpleair_api`` package is installed (``python3 -m pip install -e ../python``)
 2. The path in ``conf.py`` correctly points to the package directory
 3. All required dependencies are installed
 
