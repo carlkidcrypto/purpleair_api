@@ -359,7 +359,7 @@ Query PurpleAir sensors directly on your local network without cloud keys:
 
    from purpleair_api.PurpleAirLocalAPI import PurpleAirLocalAPI
 
-   # Single sensor returns a dict; multiple sensors return {ip: dict}
+   # Returns a dict mapping each IPv4 address to its sensor data payload ({ip: dict})
    my_paa = PurpleAirLocalAPI(["192.168.1.50"])
    retval = my_paa.request_local_sensor_data()
 
@@ -407,7 +407,7 @@ and Environmental Sensor device types with full EPA AQI calculation.
 
 See the Matter implementation guide at ``sphinx_docs_build/source/matter_implementation.rst`` or
 ``docs/html/matter_implementation.html`` after building, or read the rendered guide online at
-https://carlkidcrypto.github.io/purpleair_api/matter_implementation.html. The API reference
+https://carlkidcrypto.github.io/purpleair_api/html/matter_implementation.html. The API reference
 remains available at ``sphinx_docs_build/source/PurpleAirMatterConverter.rst``.
 
 References:
@@ -437,7 +437,7 @@ Documentation
 
 * **Online API Docs & Version Switcher**: https://carlkidcrypto.github.io/purpleair_api/
 * **Software Requirements Specification**: ``sphinx_docs_build/source/software_requirements.rst``
-* **Matter 1.5.1 Implementation Guide**: https://carlkidcrypto.github.io/purpleair_api/matter_implementation.html
+* **Matter 1.5.1 Implementation Guide**: https://carlkidcrypto.github.io/purpleair_api/html/matter_implementation.html
 
 ----
 
