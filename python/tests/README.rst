@@ -1,50 +1,45 @@
 Tests
 =====
 
-This directory contains tests for the PurpleAir API wrapper.
+This directory contains the ``pytest`` unit test suite for the Python PurpleAir API wrapper.
 
 Setup
 -----
 
-1. Install python coverage:
+From the repository root:
+
+1. Install the test dependencies (``pytest``, ``pytest-cov``, ``coverage``, and ``requests-mock``):
 
    .. code-block:: bash
 
-      python3 -m pip install coverage
+      python3 -m pip install -r python/tests/requirements.txt
 
-2. Install mock requests:
-
-   .. code-block:: bash
-
-      python3 -m pip install requests-mock
-
-3. Remove any currently installed versions of PurpleAirAPI:
+2. Install the local ``purpleair_api`` package in editable mode (replacing any previously installed version):
 
    .. code-block:: bash
 
-      python3 -m pip uninstall purpleair_api
+      python3 -m pip install -e python/
 
 Running Tests
 -------------
 
-To run all tests with coverage reporting:
+To run the full test suite from the repository root:
 
 .. code-block:: bash
 
-   coverage run -m unittest
-   coverage html -d purpleair_api_coverage_reports
+   pytest python/tests/
 
-Or combine in one line (note: second command only runs if first succeeds):
+To run all tests with terminal and HTML coverage reporting:
 
 .. code-block:: bash
 
-   coverage run -m unittest && coverage html -d purpleair_api_coverage_reports
+   pytest -v --cov=purpleair_api --cov-report=term-missing --cov-report=html:purpleair_api_coverage_reports python/tests/
 
 Test Coverage
 -------------
 
-Coverage reports are generated in the ``purpleair_api_coverage_reports`` directory.
-Open ``index.html`` in a web browser to view detailed coverage information.
+HTML coverage reports are generated in the ``purpleair_api_coverage_reports`` directory.
+Open ``purpleair_api_coverage_reports/index.html`` in a web browser to view detailed coverage information.
 
 ----
 
