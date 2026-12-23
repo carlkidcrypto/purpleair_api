@@ -7,7 +7,7 @@ Prerequisites
 -------------
 
 - SWIG 4.x or later
-- Node.js 18.x or later (tested on Node 20, 22, and 24 LTS)
+- Node.js 22.x or later (tested on Node 22 and 24 LTS; ``engines.node >= 22.0.0``)
 - npm
 - g++ with C++17 support (or Xcode on macOS)
 - libcurl development headers
@@ -61,6 +61,8 @@ Remove Meson build artifacts:
 
 Running Tests
 -------------
+
+From the ``javascript/`` directory:
 
 .. code-block:: bash
 
@@ -128,21 +130,19 @@ To build and publish this package to npm for others to use:
 Version Bumping
 ~~~~~~~~~~~~~~~
 
-To release a new version:
+This package follows CalSemVer (``YYYY.M.P``, e.g., ``2026.12.19``). To bump the version:
 
 .. code-block:: bash
 
-   # For alpha releases (1.4.0aX)
-   npm version prerelease --preid=a
+   # Set an explicit CalSemVer release (e.g., 2026.12.20)
+   npm version 2026.12.20
 
-   # For beta releases (1.4.0bX)
+   # For alpha/beta prereleases (e.g., 2026.12.20-a.0)
+   npm version prerelease --preid=a
    npm version prerelease --preid=b
 
-   # For patch releases (1.4.1)
+   # For patch increments within the same month
    npm version patch
-
-   # For minor releases (1.5.0)
-   npm version minor
 
 ----
 
