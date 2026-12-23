@@ -1,5 +1,5 @@
 PurpleAir API - C# Bindings
-============================
+===========================
 
 C# bindings for the PurpleAir API using the native C++ library via SWIG.
 
@@ -33,11 +33,11 @@ the C++ code into ``libpurpleairapi.so``.
 Build the C# project
 ~~~~~~~~~~~~~~~~~~~~~
 
-Pass the Meson output directory so ``dotnet`` picks up the generated sources:
+From the repository root, pass the Meson output directory so ``dotnet`` picks up the generated sources:
 
 .. code-block:: bash
 
-   dotnet build -p:GeneratedSourcesDir=$(pwd)/builddir/csharp/
+   dotnet build csharp/PurpleAirAPI.csproj -p:GeneratedSourcesDir="$(pwd)/builddir/csharp/"
 
 Clean generated files
 ~~~~~~~~~~~~~~~~~~~~~
@@ -49,9 +49,11 @@ Clean generated files
 Running Tests
 -------------
 
+From the repository root:
+
 .. code-block:: bash
 
-   cd tests
+   cd csharp/tests
    dotnet test
 
 Tests are written using xUnit and migrated from the Python test suite.
@@ -76,6 +78,8 @@ Usage
 
 Creating NuGet Package
 ----------------------
+
+From the ``csharp/`` directory:
 
 .. code-block:: bash
 
