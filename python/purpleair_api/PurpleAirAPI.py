@@ -15,17 +15,30 @@ from purpleair_api.PurpleAirLocalAPI import PurpleAirLocalAPI
 
 class PurpleAirAPI(PurpleAirReadAPI, PurpleAirWriteAPI, PurpleAirLocalAPI):
     """
-    The PurpleAirAPI class designed to send valid
-    PurpleAirAPI requests.
+    Unified PurpleAir API client combining :class:`PurpleAirReadAPI`,
+    :class:`PurpleAirWriteAPI`, and :class:`PurpleAirLocalAPI`.
+
+    Cloud API keys provided at initialization are automatically validated
+    against the ``/v1/keys`` endpoint before enabling the corresponding
+    read or write submodule.
     """
 
     def __init__(
         self, your_api_read_key=None, your_api_write_key=None, your_ipv4_address=None
     ):
         """
-        :param str your_api_read_key: A valid PurpleAirAPI Read key
-        :param str your_api_write_key: A valid PurpleAirAPI Write key
-        :param list your_ipv4_address: A list of IPv4 address strings for your PurpleAir sensor(s).
+        Initialize the unified PurpleAir API client.
+
+        At least one of ``your_api_read_key``, ``your_api_write_key``, or
+        ``your_ipv4_address`` must be provided.
+
+        :param str | None your_api_read_key: Optional PurpleAir API read key.
+        :param str | None your_api_write_key: Optional PurpleAir API write key.
+        :param list[str] | None your_ipv4_address: Optional list of IPv4 address
+            strings for local LAN PurpleAir sensor(s).
+        :raises PurpleAirAPIError: If all three parameters are ``None``, if key
+            validation fails, or if a provided key's type does not match
+            ``READ`` or ``WRITE``.
         """
 
         # We can not have all three parameters be empty
@@ -120,7 +133,9 @@ class PurpleAirAPI(PurpleAirReadAPI, PurpleAirWriteAPI, PurpleAirLocalAPI):
     @property
     def get_api_versions(self):
         """
-        A property that returns the API versions being used for both read/write keys.
+        Return the PurpleAir API versions reported for each validated key.
+
+        :return dict[str, str]: Mapping of API key to its reported ``api_version``.
         """
 
         return self._api_versions
@@ -128,7 +143,9 @@ class PurpleAirAPI(PurpleAirReadAPI, PurpleAirWriteAPI, PurpleAirLocalAPI):
     @property
     def get_api_key_last_checked(self):
         """
-        A property that returns the timestamp of when the API read/write keys were last checked.
+        Return the timestamps of when each validated API key was last checked.
+
+        :return dict[str, int]: Mapping of API key to its ``time_stamp`` value.
         """
 
         return self._api_keys_last_checked
@@ -136,7 +153,9 @@ class PurpleAirAPI(PurpleAirReadAPI, PurpleAirWriteAPI, PurpleAirLocalAPI):
     @property
     def get_api_key_type(self):
         """
-        A property that returns the API key types being used.
+        Return the PurpleAir key types (``"READ"`` or ``"WRITE"``) for each validated key.
+
+        :return dict[str, str]: Mapping of API key to its reported ``api_key_type``.
         """
 
         return self._api_key_types
