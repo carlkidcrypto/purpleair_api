@@ -37,7 +37,7 @@ jobs:
 
       - name: Check for changes in Go source code
         id: changed-files
-        uses: carlkidcrypto/shared-workflows/actions/check-source-changes@e3c8f17974d590acbc50a16212b2837510ea45ef
+        uses: carlkidcrypto/shared-workflows/actions/check-source-changes@15a01813136d3b32f1bbfc61e642c3c9d29adf6c
         with:
           files: |
             codecov.yml
@@ -98,7 +98,7 @@ jobs:
 
       - name: Upload coverage reports to Codecov
         if: always()
-        uses: carlkidcrypto/shared-workflows/actions/upload-codecov@e3c8f17974d590acbc50a16212b2837510ea45ef
+        uses: carlkidcrypto/shared-workflows/actions/upload-codecov@15a01813136d3b32f1bbfc61e642c3c9d29adf6c
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: go/coverage.out
