@@ -1,5 +1,5 @@
 ---
-# POC workflow: compile the C++17 core library (libpurpleairapi) with
+# Compile the C++17 core library (libpurpleairapi) with
 # AddressSanitizer (ASan) and UndefinedBehaviorSanitizer (UBSan).
 # Tracks https://github.com/carlkidcrypto/purpleair_api/issues/614
 name: C++ Sanitizer Build (ASan + UBSan)
@@ -23,30 +23,16 @@ permissions:
 
 jobs:
   asan-ubsan-cpp-build:
-    name: C++ Core Build (ASan + UBSan / ubuntu-latest)
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - name: Checkout source
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v5
-
-      - name: Install build dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y \
-            build-essential \
-            libcurl4-openssl-dev \
-            meson \
-            ninja-build \
-            pkg-config \
-            swig
-
-      - name: Configure Meson with ASan + UBSan
-        run: |
-          meson setup build-asan . \
-            -Db_sanitize=address,undefined \
-            -Dbuildtype=debugoptimized
-
-      - name: Build libpurpleairapi with ASan + UBSan
-        run: |
-          ninja -C build-asan swig/libpurpleairapi.so
+    permissions:
+      contents: read
+    uses: carlkidcrypto/shared-workflows/.github/workflows/reusable_tests_cpp_asan.yml@e81b0e5715f292f1345242a415aa4da1e4a95899
+    with:
+      runs-on: 'ubuntu-latest'
+      timeout-minutes: 20
+      build-system: 'meson'
+      source-dir: '.'
+      build-dir: 'build-asan'
+      apt-packages: 'build-essential libcurl4-openssl-dev meson ninja-build pkg-config swig'
+      meson-args: '-Db_sanitize=address,undefined -Dbuildtype=debugoptimized'
+      build-target: 'swig/libpurpleairapi.so'
+      run-tests: false
