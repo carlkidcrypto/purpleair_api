@@ -1,7 +1,7 @@
 project(
   'purpleair_api',
   ['cpp'],
-  version: '2026.12.19',
+  version: '2026.12.29a0',
   license: 'MIT',
   default_options: [
     'cpp_std=c++17',

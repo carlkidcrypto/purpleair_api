@@ -130,7 +130,7 @@ To build and publish this package to npm for others to use:
 Version Bumping
 ~~~~~~~~~~~~~~~
 
-This package follows CalSemVer (``YYYY.M.P``, e.g., ``2026.12.19``). To bump the version:
+This package follows CalSemVer (``YYYY.M.P``, e.g., ``2026.12.29a0``). To bump the version:
 
 .. code-block:: bash
 
