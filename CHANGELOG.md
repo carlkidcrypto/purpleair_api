@@ -1,7 +1,43 @@
-Last Updated: 2026-12-20 02:33:51 UTC
+Last Updated: 2026-12-30 05:57:56 UTC
 
 # Changelog
 
+<a name="v2026.12.29a0"></a>
+## [v2026.12.29a0](https://github.com/carlkidcrypto/purpleair_api/compare/v2026.12.19...v2026.12.29a0) (2026-12-29)
+
+### Changes
+
+#### Build System
+
+- build(deps): Bump peter-evans/create-pull-request from 8.1.3 to 8.1.4 ([#628](https://github.com/carlkidcrypto/purpleair_api/issues/628))
+
+#### Documentation Updates
+
+- docs(readme): add Star History chart ([#634](https://github.com/carlkidcrypto/purpleair_api/issues/634))
+- docs(iter-5): document PurpleAirAPI exceptions and property return types ([#620](https://github.com/carlkidcrypto/purpleair_api/issues/620)),
+- docs(iter-4): align JS Node/CalSemVer docs and modernize Python tests README ([#619](https://github.com/carlkidcrypto/purpleair_api/issues/619))
+- docs(iter-3): fix SWIG g++ compile command and C# dotnet build/test paths ([#618](https://github.com/carlkidcrypto/purpleair_api/issues/618))
+- docs(iter-2): fix Python install paths, Python versions, and Sphinx build commands ([#617](https://github.com/carlkidcrypto/purpleair_api/issues/617))
+- docs(iter-1): fix Matter docs URLs and Local API return comment in README.rst ([#616](https://github.com/carlkidcrypto/purpleair_api/issues/616))
+- docs: add versioned documentation for v2026.12.19 ([#610](https://github.com/carlkidcrypto/purpleair_api/issues/610))
+- docs: align HOWTOAI.rst and HOWTO_MATTER.rst with repo layout, pyproject config, and valid RST ([#608](https://github.com/carlkidcrypto/purpleair_api/issues/608))
+
+#### Features
+
+- feat(ci): add compile-time ASan/UBSan POC for C++ core ([#614](https://github.com/carlkidcrypto/purpleair_api/issues/614)) ([#615](https://github.com/carlkidcrypto/purpleair_api/issues/615))
+
+#### Maintenance
+
+- chore(release): v2026.12.29a0 ([#639](https://github.com/carlkidcrypto/purpleair_api/issues/639))
+- chore(ci): bump shared-workflows SHA to f28e00b ([#633](https://github.com/carlkidcrypto/purpleair_api/issues/633))
+- chore(ci): bump shared-workflows to e81b0e5 and adopt reusable ASan/C#/Go/Node workflows ([#632](https://github.com/carlkidcrypto/purpleair_api/issues/632))
+- chore(ci): bump carlkidcrypto/shared-workflows to 15a01813136d ([#627](https://github.com/carlkidcrypto/purpleair_api/issues/627))
+
+#### Updates
+
+- [changelog] Update CHANGELOG.md ([#609](https://github.com/carlkidcrypto/purpleair_api/issues/609))
+
+---
 <a name="v2026.12.19"></a>
 ## [v2026.12.19](https://github.com/carlkidcrypto/purpleair_api/compare/v2026.12.16b0...v2026.12.19) (2026-12-19)
 
