@@ -5,7 +5,7 @@ on:
   schedule:
     - cron: "0 9 */3 * *"
   skip-if-match:
-    query: 'is:pr is:open head:automation/docs-continuous-improvement label:documentation label:automated-pr'
+    query: 'is:pr is:open head:automation/docs-continuous-improvement'
 permissions:
   actions: read
   contents: read
@@ -106,6 +106,6 @@ PR body must include:
 
 ## Pre-Computed Audit
 
-- Read `/tmp/gh-aw/agent/docs_audit.txt` first (generated before the agent started). Never curl `raw.githubusercontent.com` or external URLs for `audit_docs.py` inside the sandbox.
+- Read `/tmp/gh-aw/agent/docs_audit.txt` first (generated before the agent started). Never curl `raw.githubusercontent.com` or external URLs for `audit_docs.py` inside the sandbox. If dispatched against a PR head checked out after the pre-agent step, re-run the already-downloaded `/tmp/gh-aw/agent/audit_docs.py --source-dir python/purpleair_api` locally inside the sandbox before making edits.
 - If `/tmp/gh-aw/agent/audit_docs.py` is present, re-run `python3 /tmp/gh-aw/agent/audit_docs.py --source-dir python/purpleair_api` and scan `sphinx_docs_build/source/**/*.rst` via `audit_file()` (unpacking `ln, _, desc, _`) locally after edits to verify zero regressions.
 - If `/tmp/gh-aw/agent/audit_docs.py` is unavailable (pre-fetch failed), do not attempt to download it; run targeted local validation on the modified files (RST/Sphinx syntax check, linter/formatter, or link/line-length check) instead.
