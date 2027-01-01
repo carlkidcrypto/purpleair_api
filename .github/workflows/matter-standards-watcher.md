@@ -14,15 +14,14 @@ permissions:
   copilot-requests: write
 
 timeout-minutes: 30
-max-ai-credits: 40
+max-ai-credits: 60
 model: sonnet
 
 safe-outputs:
   create-pull-request:
     allowed-files:
-      - purpleair_api/PurpleAirMatterConverter.py
-      - tests/test_purpleair_matter_converter.py
-      - purpleair_api/README.rst
+      - python/purpleair_api/PurpleAirMatterConverter.py
+      - python/tests/test_purpleair_matter_converter.py
       - README.rst
       - docs/**
       - sphinx_docs_build/source/**
