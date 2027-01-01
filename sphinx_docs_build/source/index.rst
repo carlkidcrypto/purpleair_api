@@ -13,15 +13,17 @@ Features
 --------
 
 * **Read API**: Query sensor data, get sensor information, and retrieve historical data
-* **Write API**: Manage members and sensor configurations (requires write API key)
-* **Local API**: Connect directly to local PurpleAir sensors on your network
+* **Write API**: Manage groups and sensor members (requires write API key)
+* **Local API**: Connect directly to local PurpleAir sensors on your LAN (no API key required)
+* **Matter 1.5.1 Converter**: Convert cloud or local sensor payloads into Matter device structures with EPA AQI calculation (``PurpleAirMatterConverter``)
 * **Complete API Coverage**: Access all endpoints provided by the PurpleAir API
 
 Getting Started
 ---------------
 
-To use the PurpleAir API, you'll need API keys from PurpleAir. You can request them by emailing
-contact@purpleair.com with your first and last name.
+To use the PurpleAir Cloud API, create API keys in the `PurpleAir Developer Portal <https://develop.purpleair.com/>`_
+or request them by emailing ``contact@purpleair.com`` with your first and last name.
+Local LAN sensors queried via ``PurpleAirLocalAPI`` do not require an API key.
 
 Requirements
 ~~~~~~~~~~~~
