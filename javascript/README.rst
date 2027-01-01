@@ -130,16 +130,16 @@ To build and publish this package to npm for others to use:
 Version Bumping
 ~~~~~~~~~~~~~~~
 
-This package follows CalSemVer (``YYYY.M.P``, e.g., ``2026.12.29a0``). To bump the version:
+This package follows CalSemVer (``YYYY.M.D``, or ``YYYY.M.D-alpha.N`` for npm prereleases, e.g., ``2026.12.29-alpha.0``). To bump the version:
 
 .. code-block:: bash
 
    # Set an explicit CalSemVer release (e.g., 2026.12.20)
    npm version 2026.12.20
 
-   # For alpha/beta prereleases (e.g., 2026.12.20-a.0)
-   npm version prerelease --preid=a
-   npm version prerelease --preid=b
+   # For alpha/beta prereleases (e.g., 2026.12.20-alpha.0)
+   npm version prerelease --preid=alpha
+   npm version prerelease --preid=beta
 
    # For patch increments within the same month
    npm version patch
