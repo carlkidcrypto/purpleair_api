@@ -30,7 +30,10 @@ jobs:
       cibuildwheel-version: '4.3.5'
       package-subdir: python
       matrix-json: >-
-        [{"os":"ubuntu-latest","arch":"x86_64","cibw-build":"cp311-* cp312-* cp313-* cp314-*"},
+        [{"os":"ubuntu-latest","arch":"x86_64","label":"x86_64-manylinux","cibw-build":"cp311-manylinux_* cp312-manylinux_* cp313-manylinux_* cp314-manylinux_*"},
+        {"os":"ubuntu-latest","arch":"x86_64","label":"x86_64-musllinux","cibw-build":"cp311-musllinux_* cp312-musllinux_* cp313-musllinux_* cp314-musllinux_*"},
+        {"os":"ubuntu-24.04-arm","arch":"aarch64","label":"aarch64-manylinux","cibw-build":"cp311-manylinux_* cp312-manylinux_* cp313-manylinux_* cp314-manylinux_*"},
+        {"os":"ubuntu-24.04-arm","arch":"aarch64","label":"aarch64-musllinux","cibw-build":"cp311-musllinux_* cp312-musllinux_* cp313-musllinux_* cp314-musllinux_*"},
         {"os":"windows-latest","arch":"AMD64","cibw-build":"cp311-* cp312-* cp313-* cp314-*"},
         {"os":"macos-latest","arch":"arm64","cibw-build":"cp311-* cp312-* cp313-* cp314-*"}]
       python-version: '3.11'
