@@ -24,7 +24,7 @@ author = "carlkidcrypto"
 
 # The full version, including alpha/beta/rc tags
 # The full version, including alpha/beta/rc tags
-release = "v2026.12.29a0"
+release = "v2027.1.2b0"
 
 
 # -- General configuration ---------------------------------------------------
