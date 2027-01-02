@@ -99,10 +99,10 @@ std::string PurpleAirLocalAPI::build_local_sensor_url(
     if (trimmed.empty()) {
         throw PurpleAirAPIError("Must provide a non-empty host string");
     }
-    // Local PurpleAir sensors are embedded IoT devices on private LAN subnets that only
-    // expose an unencrypted HTTP daemon (<host>/json) unless placed behind a TLS proxy.
-    const std::string scheme = use_https ? "https" : "http";
-    std::string url = scheme + "://" + trimmed + "/json";
+    // Local PurpleAir sensors are embedded IoT devices on private LAN subnets that
+    // expose a plain daemon (<host>/json) without TLS. Passing a schemeless host/path
+    // lets libcurl use its default local transport unless the caller opts into HTTPS.
+    std::string url = (use_https ? "https://" : "") + trimmed + "/json";
     if (live) {
         url += "?live=true";
     }

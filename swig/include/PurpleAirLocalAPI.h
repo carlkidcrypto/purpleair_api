@@ -25,12 +25,17 @@ public:
         const std::vector<std::string>& ipv4_address_list = std::vector<std::string>());
 
     /**
-     * @brief Build the local sensor JSON endpoint URL for a host.
+     * @brief Build the local sensor JSON endpoint for a host.
+     *
+     * Returns ``<host>/json`` (or ``<host>/json?live=true``) when ``use_https`` is
+     * false so libcurl uses its default local HTTP transport for embedded LAN sensors
+     * without TLS, or ``https://<host>/json[?live=true]`` when ``use_https`` is true
+     * (e.g. behind a local TLS reverse proxy).
+     *
      * @param host IPv4 address, hostname, host:port, or reverse-proxy prefix
      * @param live When true, append ?live=true for the raw latest reading
-     * @param use_https When true, use HTTPS (e.g. for a local TLS reverse proxy);
-     *                  defaults to false because PurpleAir LAN hardware only serves HTTP.
-     * @return std::string Fully formatted URL
+     * @param use_https When true, prepend ``https://`` (defaults to false)
+     * @return std::string Formatted endpoint string accepted by libcurl CURLOPT_URL
      * @throws PurpleAirAPIError If host is empty or whitespace-only
      */
     static std::string build_local_sensor_url(
