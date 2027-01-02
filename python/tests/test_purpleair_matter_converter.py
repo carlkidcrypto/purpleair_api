@@ -88,16 +88,16 @@ class EpaAqiCalculatorTest(unittest.TestCase):
         self.assertLessEqual(aqi, 300)
 
     def test_pm25_to_aqi_hazardous(self):
-        """PM2.5 = 600.0 µg/m³ → AQI capped at 500 (Hazardous)."""
-        self.assertEqual(EpaAqiCalculator.pm25_to_aqi(600.0), 500.0)
+        """PM2.5 = 600.0 µg/m³ → linearly extrapolated above 500 (2024 EPA table)."""
+        self.assertGreater(EpaAqiCalculator.pm25_to_aqi(600.0), 500)
 
     def test_pm25_to_aqi_at_breakpoint_very_unhealthy(self):
-        """PM2.5 = 250.4 µg/m³ → AQI at top of Very Unhealthy range (300)."""
-        self.assertEqual(EpaAqiCalculator.pm25_to_aqi(250.4), 300)
+        """PM2.5 = 225.4 µg/m³ → AQI at top of Very Unhealthy range (300) under 2024 EPA."""
+        self.assertEqual(EpaAqiCalculator.pm25_to_aqi(225.4), 300)
 
     def test_pm25_to_aqi_zero(self):
         """PM2.5 = 0.0 → AQI 0."""
-        self.assertEqual(EpaAqiCalculator.pm25_to_aqi(0.0), 0.0)
+        self.assertEqual(EpaAqiCalculator.pm25_to_aqi(0.0), 0)
 
     def test_pm25_to_aqi_negative_raises(self):
         """Negative PM2.5 raises ValueError."""
@@ -105,21 +105,19 @@ class EpaAqiCalculatorTest(unittest.TestCase):
             EpaAqiCalculator.pm25_to_aqi(-5.0)
 
     def test_pm25_to_aqi_boundary_low_good(self):
-        """PM2.5 = 12.0 is the exact top of Good."""
-        aqi = EpaAqiCalculator.pm25_to_aqi(12.0)
-        self.assertLessEqual(aqi, 50)
+        """PM2.5 = 9.0 is the exact top of Good under 2024 EPA breakpoints."""
+        aqi = EpaAqiCalculator.pm25_to_aqi(9.0)
+        self.assertEqual(aqi, 50)
 
     def test_pm25_to_aqi_boundary_high_good(self):
         """PM2.5 = 35.4 is the exact top of Moderate."""
         aqi = EpaAqiCalculator.pm25_to_aqi(35.4)
-        self.assertLessEqual(aqi, 100)
+        self.assertEqual(aqi, 100)
 
     def test_pm25_to_aqi_gap_value(self):
-        """PM2.5 = 12.05 (in the gap between 12.0 and 12.1) should round
-        and return a valid AQI, not 500."""
-        aqi = EpaAqiCalculator.pm25_to_aqi(12.05)
-        self.assertLessEqual(aqi, 51)
-        self.assertGreaterEqual(aqi, 0)
+        """PM2.5 = 9.07 (between 9.0 and 9.1) truncates to 9.0 per AirNow TAD -> AQI 50."""
+        aqi = EpaAqiCalculator.pm25_to_aqi(9.07)
+        self.assertEqual(aqi, 50)
 
     def test_pm25_to_aqi_usg(self):
         """PM2.5 = 45.0 µg/m³ → AQI in Unhealthy for Sensitive Groups range (101-150)."""
@@ -128,7 +126,7 @@ class EpaAqiCalculatorTest(unittest.TestCase):
         self.assertLessEqual(aqi, 150)
 
     def test_pm25_to_aqi_hazardous_range(self):
-        """PM2.5 = 300.0 µg/m³ → AQI computed via the Hazardous breakpoint formula (301-500)."""
+        """PM2.5 = 300.0 µg/m³ → AQI computed via the 2024 Hazardous breakpoint (301-500)."""
         aqi = EpaAqiCalculator.pm25_to_aqi(300.0)
         self.assertGreaterEqual(aqi, 301)
         self.assertLessEqual(aqi, 500)
@@ -136,9 +134,10 @@ class EpaAqiCalculatorTest(unittest.TestCase):
     def test_pm25_to_aqi_zero_width_breakpoint_returns_low_index(self):
         """A zero-width breakpoint returns the low AQI index instead of dividing by zero."""
         original_breakpoints = EpaAqiCalculator.BREAKPOINTS
-        EpaAqiCalculator.BREAKPOINTS = [(10.0, 10.0, 42, 99)]
+        EpaAqiCalculator.BREAKPOINTS = [(10.0, 10.0, 42, 99), (11.0, 20.0, 100, 200)]
         try:
             self.assertEqual(EpaAqiCalculator.pm25_to_aqi(10.0), 42.0)
+            self.assertEqual(EpaAqiCalculator.pm25_to_aqi(15.5), 150)
         finally:
             EpaAqiCalculator.BREAKPOINTS = original_breakpoints
 

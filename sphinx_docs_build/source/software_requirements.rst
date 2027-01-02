@@ -182,9 +182,34 @@ HTTP GET.
 ``request_local_sensor_data()`` shall return a dictionary mapping each IPv4
 address string to its corresponding sensor response dictionary.
 
-[LOCAL-04] If a local sensor is unreachable or returns an HTTP error, the
-system shall raise ``PurpleAirDeviceOfflineError`` (a subclass of
-``PurpleAirDeviceError``) with context.
+[LOCAL-04] If a local sensor is unreachable, times out, or returns an HTTP error
+or invalid JSON payload, the system shall raise a granular
+``PurpleAirDeviceError`` subclass (``PurpleAirDeviceOfflineError``,
+``PurpleAirDeviceTimeoutError``, or ``PurpleAirDeviceInvalidResponseError``)
+with context.
+
+[LOCAL-05] The system shall provide an async local sensor client
+(``AsyncPurpleAirLocalAPI``) accepting a caller-managed
+``aiohttp.ClientSession`` and supporting IPv4, hostnames, ``host:port``,
+reverse-proxy prefixes, ``?live=true`` non-retry semantics, and UTF-8
+replacement decoding for non-UTF-8 firmware payloads.
+
+Air Quality Index (AQI) & Regional Standards
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+[AQI-01] The system shall use the **2024-revised US EPA PM2.5 AQI breakpoints** (89 FR 16202, 40 CFR Part 58,
+effective May 6, 2024; 0.0–9.0 Good, 9.1–35.4 Moderate, 35.5–55.4 USG, 55.5–125.4 Unhealthy,
+125.5–225.4 Very Unhealthy, 225.5–325.4 Hazardous, with one-decimal AirNow TAD truncation and linear
+extrapolation above AQI 500) as the **single canonical EPA breakpoint table** across all modules
+(``PurpleAirAQI``, ``PurpleAirMatterConverter``, and the C++17 SWIG core). Legacy 2012 EPA breakpoints
+shall not be maintained in parallel.
+
+[AQI-02] The system shall provide published PurpleAir PM2.5 correction formulas (US EPA Barkjohn 2021,
+US EPA five-piece extended Weissert 2025, AQandU, and LRAPA) in both the C++17 SWIG core and Python API.
+
+[AQI-03] The system shall support current regional/country PM2.5 category and color-band schemes
+(US EPA 2024, EU EAQI 2025 revision, and UK DAQI), always tracking the most up-to-date published
+revision of each regional standard.
 
 Matter Device and Cluster Conversion
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -195,7 +220,8 @@ into Matter-compliant cluster attributes and device types.
 
 [MATTER-02] The converter shall support the Air Quality Measurement cluster
 (cluster ID ``0x005D``) with EPA Air Quality Index (AQI) calculation based on
-PM2.5 readings per 40 CFR Part 58 breakpoints.
+PM2.5 readings using the canonical 2024-revised US EPA breakpoints
+(89 FR 16202, 40 CFR Part 58) per ``[AQI-01]``.
 
 [MATTER-03] The converter shall encode PM2.5, PM1.0, PM10.0, and VOC densities
 inside the Air Quality Measurement cluster (cluster ID ``0x005D``) as scaled

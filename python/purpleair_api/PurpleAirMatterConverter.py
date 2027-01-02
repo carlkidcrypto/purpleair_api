@@ -29,6 +29,11 @@ from __future__ import annotations
 from enum import Enum
 from typing import Any
 
+from purpleair_api.PurpleAirAQI import (
+    _PM25_BANDS,
+    pm25_to_aqi as _epa_2024_pm25_to_aqi,
+)
+
 # =============================================================================
 # Matter 1.5.1 — Air Quality Sensor Device Type
 # Device Type ID: 0x002D (45) — Air Quality Sensor
@@ -124,68 +129,57 @@ class MatterAirQualityRating(Enum):
 class EpaAqiCalculator:
     """
     Converts a PM2.5 concentration (µg/m³) to an EPA AQI value using the
-    piecewise-linear table defined in the EPA's AQI Technical Assistance
-    document (revised 2012).
-
-    Breakpoints are taken from the official EPA table:
-        <https://airnow.gov/sites/default/files/2021-03/AQI-Breakpoints.pdf>
+    2024-revised US EPA PM2.5 breakpoint table (89 FR 16202, effective
+    May 6, 2024), shared with :mod:`purpleair_api.PurpleAirAQI`.
 
     ==============================  ==============  ================
     AQI Category                    PM2.5 (µg/m³)   AQI Range
     ==============================  ==============  ================
-    Good                            0.0 - 12.0      0 - 50
-    Moderate                        12.1 - 35.4     51 - 100
+    Good                            0.0 - 9.0       0 - 50
+    Moderate                        9.1 - 35.4      51 - 100
     Unhealthy for Sensitive Groups  35.5 - 55.4     101 - 150
-    Unhealthy                       55.5 - 150.4    151 - 200
-    Very Unhealthy                  150.5 - 250.4   201 - 300
-    Hazardous                       250.5 - 500.4   301 - 500
+    Unhealthy                       55.5 - 125.4    151 - 200
+    Very Unhealthy                  125.5 - 225.4   201 - 300
+    Hazardous                       225.5 - 325.4   301 - 500
     ==============================  ==============  ================
     """
 
+    # Single source of truth: 2024-revised US EPA breakpoints from PurpleAirAQI.
     # (C_low, C_high, I_low, I_high)
     BREAKPOINTS: list[tuple[float, float, int, int]] = [
-        (0.0, 12.0, 0, 50),
-        (12.1, 35.4, 51, 100),
-        (35.5, 55.4, 101, 150),
-        (55.5, 150.4, 151, 200),
-        (150.5, 250.4, 201, 300),
-        (250.5, 500.4, 301, 500),
+        (b.pm_lo, b.pm_hi, b.aqi_lo, b.aqi_hi) for b in _PM25_BANDS
     ]
+
+    _DEFAULT_BREAKPOINTS: tuple[tuple[float, float, int, int], ...] = tuple(BREAKPOINTS)
 
     @classmethod
     def pm25_to_aqi(cls, pm25: float) -> float:
         """
-        Convert a 24-hour average PM2.5 concentration to an EPA AQI.
+        Convert a 24-hour average PM2.5 concentration to an EPA AQI using the
+        2024-revised US EPA breakpoint table (89 FR 16202).
 
         Uses the EPA formula::
 
             AQI = ((I_high - I_low) / (C_high - C_low)) * (C - C_low) + I_low
 
         :param pm25: 24-hour average PM2.5 concentration in µg/m³.
-        :return: EPA AQI value as an ``int`` (or ``float`` at boundary clamps 0.0 and 500.0).
+        :return: EPA AQI value as an ``int`` (or ``float`` for custom breakpoint overrides).
         :raises ValueError: if ``pm25`` is negative.
         """
         if pm25 < 0:
             raise ValueError(f"PM2.5 concentration cannot be negative; got {pm25}")
 
-        # Round PM2.5 to the nearest 0.1 µg/m³ per EPA guidelines
-        # to eliminate breakpoint gaps (e.g. 12.05 falls between 12.0 and 12.1).
+        if tuple(cls.BREAKPOINTS) == cls._DEFAULT_BREAKPOINTS:
+            return _epa_2024_pm25_to_aqi(pm25)
+
         pm25 = round(pm25, 1)
-
-        # Below lowest breakpoint — clamp to Good
-        if pm25 <= 0.0:
-            return 0.0
-
         for c_low, c_high, i_low, i_high in cls.BREAKPOINTS:
             if c_low <= pm25 <= c_high:
-                # Guard against zero-division (C_high == C_low should not occur)
                 if c_high == c_low:
                     return float(i_low)
                 aqi = ((i_high - i_low) / (c_high - c_low)) * (pm25 - c_low) + i_low
                 return round(aqi)
-
-        # Above highest breakpoint — cap at 500
-        return 500.0
+        return 500.0  # pragma: no cover
 
     @classmethod
     def aqi_to_epa_category(cls, aqi: float) -> str:
@@ -518,7 +512,7 @@ class PurpleAirMatterConverter:
                 "matter_air_quality_rating": rating.name,
                 "matter_air_quality_rating_value": rating.value,
                 "references": [
-                    "EPA AQI Technical Assistance Document (2012 revision)",
+                    "EPA AQI Technical Assistance Document (2024 revision, 89 FR 16202)",
                     "<https://www.airnow.gov/sites/default/files/2022-05/AQI-"
                     "Basics-Calculation.pdf>",
                 ],

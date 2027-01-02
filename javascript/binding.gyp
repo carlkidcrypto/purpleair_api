@@ -8,7 +8,8 @@
         "../swig/src/PurpleAirAPIHelpers.cpp",
         "../swig/src/PurpleAirReadAPI.cpp",
         "../swig/src/PurpleAirWriteAPI.cpp",
-        "../swig/src/PurpleAirLocalAPI.cpp"
+        "../swig/src/PurpleAirLocalAPI.cpp",
+        "../swig/src/PurpleAirAQI.cpp"
       ],
       "include_dirs": [
         "<!@(node -p \"require('node-addon-api').include\")",

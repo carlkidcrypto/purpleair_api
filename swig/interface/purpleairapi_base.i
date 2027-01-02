@@ -10,3 +10,4 @@
 %include "purpleairapi_read.i"
 %include "purpleairapi_write.i"
 %include "purpleairapi_local.i"
+%include "purpleairapi_aqi.i"
