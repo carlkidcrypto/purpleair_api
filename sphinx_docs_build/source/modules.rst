@@ -8,6 +8,7 @@ purpleair_api
    PurpleAirAPIConstants
    PurpleAirAPIError
    PurpleAirAPIHelpers
+   PurpleAirAQI
    PurpleAirLocalAPI
    PurpleAirReadAPI
    PurpleAirWriteAPI

@@ -39,6 +39,7 @@ _swig_iface = '../swig/interface'
 purpleair_sources = files(
   _swig_src / 'PurpleAirAPI.cpp',
   _swig_src / 'PurpleAirAPIHelpers.cpp',
+  _swig_src / 'PurpleAirAQI.cpp',
   _swig_src / 'PurpleAirReadAPI.cpp',
   _swig_src / 'PurpleAirWriteAPI.cpp',
   _swig_src / 'PurpleAirLocalAPI.cpp',
@@ -87,6 +88,7 @@ py.install_sources(
     'purpleair_api/PurpleAirAPIConstants.py',
     'purpleair_api/PurpleAirAPIError.py',
     'purpleair_api/PurpleAirAPIHelpers.py',
+    'purpleair_api/PurpleAirAQI.py',
     'purpleair_api/PurpleAirLocalAPI.py',
     'purpleair_api/PurpleAirMatterConverter.py',
     'purpleair_api/PurpleAirReadAPI.py',

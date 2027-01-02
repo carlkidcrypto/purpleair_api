@@ -27,6 +27,7 @@ swig = find_program('swig', required: true)
 purpleair_sources = files(
   'swig/src/PurpleAirAPI.cpp',
   'swig/src/PurpleAirAPIHelpers.cpp',
+  'swig/src/PurpleAirAQI.cpp',
   'swig/src/PurpleAirReadAPI.cpp',
   'swig/src/PurpleAirWriteAPI.cpp',
   'swig/src/PurpleAirLocalAPI.cpp',

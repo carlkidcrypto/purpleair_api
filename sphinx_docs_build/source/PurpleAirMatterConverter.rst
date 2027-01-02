@@ -43,9 +43,9 @@ References
 -  `Barometric Pressure Measurement Cluster (0x0403)
    <https://github.com/project-chip/matter/tree/main/src/matter/clusters/PressureMeasurementCluster>`_
    — Matter.js implementation reference.
--  `EPA AQI Technical Assistance Document (2012 revision)
+-  `EPA AQI Technical Assistance Document (2024 revision, 89 FR 16202)
    <https://www.airnow.gov/sites/default/files/2022-05/AQI-Basics-Calculation.pdf>`_
-   — AQI breakpoint table and formula.
+   — 2024-revised US EPA PM2.5 AQI breakpoint table and formula.
 -  `python-matter-server
    <https://github.com/home-assistant-libs/python-matter-server>`_
    — Reference Python Matter bridge server.
