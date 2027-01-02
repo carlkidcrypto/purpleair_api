@@ -12,7 +12,9 @@ sys.path.append("../")
 from purpleair_api.PurpleAirAPIError import (
     PurpleAirAPIError,
     PurpleAirDeviceError,
+    PurpleAirDeviceInvalidResponseError,
     PurpleAirDeviceOfflineError,
+    PurpleAirDeviceTimeoutError,
 )
 
 
@@ -72,6 +74,18 @@ class PurpleAirAPIErrorTest(unittest.TestCase):
         with self.assertRaises(PurpleAirAPIError) as ctx:
             raise PurpleAirDeviceOfflineError("Device at 192.168.1.2 is offline")
         self.assertIn("192.168.1.2", str(ctx.exception))
+
+    def test_device_timeout_and_invalid_response_hierarchy(self):
+        """
+        Test that PurpleAirDeviceTimeoutError and PurpleAirDeviceInvalidResponseError
+        subclass PurpleAirDeviceError and PurpleAirAPIError.
+        """
+        for cls in (PurpleAirDeviceTimeoutError, PurpleAirDeviceInvalidResponseError):
+            self.assertTrue(issubclass(cls, PurpleAirDeviceError))
+            self.assertTrue(issubclass(cls, PurpleAirAPIError))
+            err = cls("sample error")
+            self.assertEqual(err.message, "sample error")
+            self.assertEqual(str(err), "sample error")
 
 
 if __name__ == "__main__":

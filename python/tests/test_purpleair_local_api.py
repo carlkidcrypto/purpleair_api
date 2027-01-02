@@ -13,9 +13,14 @@ sys.path.append("../")
 from purpleair_api.PurpleAirAPIError import (
     PurpleAirAPIError,
     PurpleAirDeviceError,
+    PurpleAirDeviceInvalidResponseError,
     PurpleAirDeviceOfflineError,
+    PurpleAirDeviceTimeoutError,
 )
-from purpleair_api.PurpleAirLocalAPI import PurpleAirLocalAPI
+from purpleair_api.PurpleAirLocalAPI import (
+    AsyncPurpleAirLocalAPI,
+    PurpleAirLocalAPI,
+)
 
 
 class PurpleAirLocalAPITest(unittest.TestCase):
@@ -139,6 +144,162 @@ class PurpleAirLocalAPITest(unittest.TestCase):
             m.get(fake_url_2, text='{"sensor": 2}', status_code=200)
             with self.assertRaises(PurpleAirDeviceOfflineError):
                 pala.request_local_sensor_data()
+
+
+class _FakeResponse:
+    """Minimal async context manager emulating an aiohttp ClientResponse."""
+
+    def __init__(self, *, status=200, body="{}", exc_on_enter=None):
+        self.status = status
+        self._body = body
+        self._exc_on_enter = exc_on_enter
+        self.text_errors_arg = None
+
+    async def __aenter__(self):
+        if self._exc_on_enter is not None:
+            raise self._exc_on_enter
+        return self
+
+    async def __aexit__(self, exc_type, exc, tb):
+        return False
+
+    async def text(self, errors="strict"):
+        self.text_errors_arg = errors
+        return self._body
+
+
+class _FakeSession:
+    """Minimal aiohttp.ClientSession test double."""
+
+    def __init__(self, responses):
+        self._responses = list(responses)
+        self.calls = []
+
+    def get(self, url, *, params=None, timeout=None):
+        self.calls.append({"url": url, "params": params, "timeout": timeout})
+        return self._responses.pop(0)
+
+
+class AsyncPurpleAirLocalAPITest(unittest.IsolatedAsyncioTestCase):
+    def test_invalid_host_raises_api_error(self):
+        for bad_host in (None, "", "   ", 12345):
+            with self.assertRaises(PurpleAirAPIError):
+                AsyncPurpleAirLocalAPI(bad_host, _FakeSession([]))
+
+    async def test_get_reading_happy_path_and_errors_replace(self):
+        resp = _FakeResponse(
+            status=200,
+            body='{"SensorId": "aa:bb:cc:dd:ee:ff", "pm2.5_aqi": 12}',
+        )
+        session = _FakeSession([resp])
+        client = AsyncPurpleAirLocalAPI("192.168.1.42:8080", session, timeout=5.0)
+
+        self.assertEqual(client.host, "192.168.1.42:8080")
+        result = await client.get_reading()
+
+        self.assertEqual(result["SensorId"], "aa:bb:cc:dd:ee:ff")
+        self.assertEqual(result["pm2.5_aqi"], 12)
+        self.assertEqual(len(session.calls), 1)
+        self.assertEqual(session.calls[0]["url"], "http://192.168.1.42:8080/json")
+        self.assertIsNone(session.calls[0]["params"])
+        self.assertEqual(resp.text_errors_arg, "replace")
+
+    async def test_get_reading_live_sets_query_param(self):
+        resp = _FakeResponse(status=200, body='{"SensorId": "aa:bb"}')
+        session = _FakeSession([resp])
+        client = AsyncPurpleAirLocalAPI("purpleair.local", session)
+
+        result = await client.get_reading(live=True)
+
+        self.assertEqual(result["SensorId"], "aa:bb")
+        self.assertEqual(session.calls[0]["url"], "http://purpleair.local/json")
+        self.assertEqual(session.calls[0]["params"], {"live": "true"})
+
+    async def test_http_error_raises_invalid_response_without_retry(self):
+        session = _FakeSession([_FakeResponse(status=500, body="Internal Error")])
+        client = AsyncPurpleAirLocalAPI("192.168.1.2", session)
+
+        with self.assertRaises(PurpleAirDeviceInvalidResponseError) as ctx:
+            await client.get_reading()
+
+        self.assertIn("HTTP 500", str(ctx.exception))
+        self.assertEqual(len(session.calls), 1)
+
+    async def test_non_json_body_raises_invalid_response(self):
+        session = _FakeSession([_FakeResponse(status=200, body="<html>oops</html>")])
+        client = AsyncPurpleAirLocalAPI("192.168.1.2", session)
+
+        with self.assertRaises(PurpleAirDeviceInvalidResponseError) as ctx:
+            await client.get_reading()
+
+        self.assertIn("non-JSON", str(ctx.exception))
+        self.assertEqual(len(session.calls), 1)
+
+    async def test_non_object_json_raises_invalid_response(self):
+        session = _FakeSession([_FakeResponse(status=200, body="[1, 2, 3]")])
+        client = AsyncPurpleAirLocalAPI("192.168.1.2", session)
+
+        with self.assertRaises(PurpleAirDeviceInvalidResponseError) as ctx:
+            await client.get_reading()
+
+        self.assertIn("unexpected JSON shape", str(ctx.exception))
+        self.assertEqual(len(session.calls), 1)
+
+    async def test_timeout_is_retried_once_for_averaged(self):
+        session = _FakeSession(
+            [
+                _FakeResponse(exc_on_enter=TimeoutError("timed out")),
+                _FakeResponse(status=200, body='{"ok": true}'),
+            ]
+        )
+        client = AsyncPurpleAirLocalAPI("192.168.1.2", session)
+
+        result = await client.get_reading()
+
+        self.assertEqual(result, {"ok": True})
+        self.assertEqual(len(session.calls), 2)
+
+    async def test_timeout_on_both_attempts_raises_timeout_error(self):
+        session = _FakeSession(
+            [
+                _FakeResponse(exc_on_enter=TimeoutError("timed out")),
+                _FakeResponse(exc_on_enter=TimeoutError("timed out")),
+            ]
+        )
+        client = AsyncPurpleAirLocalAPI("192.168.1.2", session)
+
+        with self.assertRaises(PurpleAirDeviceTimeoutError):
+            await client.get_reading()
+
+        self.assertEqual(len(session.calls), 2)
+
+    async def test_live_timeout_is_not_retried(self):
+        session = _FakeSession([_FakeResponse(exc_on_enter=TimeoutError("timed out"))])
+        client = AsyncPurpleAirLocalAPI("192.168.1.2", session)
+
+        with self.assertRaises(PurpleAirDeviceTimeoutError):
+            await client.get_reading(live=True)
+
+        self.assertEqual(len(session.calls), 1)
+
+    async def test_connection_error_retried_averaged_not_live(self):
+        session_avg = _FakeSession(
+            [
+                _FakeResponse(exc_on_enter=ConnectionRefusedError("refused")),
+                _FakeResponse(status=200, body='{"ok": 1}'),
+            ]
+        )
+        client_avg = AsyncPurpleAirLocalAPI("192.168.1.2", session_avg)
+        self.assertEqual(await client_avg.get_reading(), {"ok": 1})
+        self.assertEqual(len(session_avg.calls), 2)
+
+        session_live = _FakeSession(
+            [_FakeResponse(exc_on_enter=ConnectionRefusedError("refused"))]
+        )
+        client_live = AsyncPurpleAirLocalAPI("192.168.1.2", session_live)
+        with self.assertRaises(PurpleAirDeviceOfflineError):
+            await client_live.get_reading(live=True)
+        self.assertEqual(len(session_live.calls), 1)
 
 
 if __name__ == "__main__":
