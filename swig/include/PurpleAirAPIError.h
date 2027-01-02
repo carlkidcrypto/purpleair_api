@@ -37,6 +37,39 @@ public:
     }
 };
 
+/**
+ * @brief Base exception for PurpleAir device/sensor errors
+ */
+class PurpleAirDeviceError : public PurpleAirAPIError {
+public:
+    explicit PurpleAirDeviceError(const std::string& msg) : PurpleAirAPIError(msg) {}
+};
+
+/**
+ * @brief Exception raised when a PurpleAir device/sensor is offline or unreachable
+ */
+class PurpleAirDeviceOfflineError : public PurpleAirDeviceError {
+public:
+    explicit PurpleAirDeviceOfflineError(const std::string& msg) : PurpleAirDeviceError(msg) {}
+};
+
+/**
+ * @brief Exception raised when a PurpleAir device/sensor does not respond within timeout
+ */
+class PurpleAirDeviceTimeoutError : public PurpleAirDeviceError {
+public:
+    explicit PurpleAirDeviceTimeoutError(const std::string& msg) : PurpleAirDeviceError(msg) {}
+};
+
+/**
+ * @brief Exception raised when a PurpleAir device/sensor returns an HTTP error or invalid JSON
+ */
+class PurpleAirDeviceInvalidResponseError : public PurpleAirDeviceError {
+public:
+    explicit PurpleAirDeviceInvalidResponseError(const std::string& msg)
+        : PurpleAirDeviceError(msg) {}
+};
+
 } // namespace PurpleAirAPI
 
 #endif // PURPLEAIR_API_ERROR_H

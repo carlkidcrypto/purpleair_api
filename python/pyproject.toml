@@ -47,6 +47,9 @@ Repository = "https://github.com/carlkidcrypto/purpleair_api"
 Documentation = "https://github.com/carlkidcrypto/purpleair_api"
 
 [project.optional-dependencies]
+async = [
+    "aiohttp>=3.9",
+]
 dev = [
     "pytest",
     "requests-mock",
