@@ -5,7 +5,7 @@ on:
     - cron: "0 9 */3 * *"
   workflow_dispatch:
   skip-if-match:
-    query: 'is:pr is:open head:automation/coverage-autofix-python label:automated-pr'
+    query: 'is:pr is:open head:automation/coverage-autofix-python'
 permissions:
   actions: read
   contents: read
@@ -30,6 +30,7 @@ model: sonnet
 network:
   allowed: [defaults, python]
 tools:
+  github: false
   edit:
   bash: true
 imports:
