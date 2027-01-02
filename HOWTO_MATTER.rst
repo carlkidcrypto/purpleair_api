@@ -23,7 +23,10 @@ Prerequisites
     pip install purpleair_api
 
 
-You also need a PurpleAir Read API key (email ``contact@purpleair.com``).
+For Cloud API queries, you also need a PurpleAir Read API key (create one in the
+`PurpleAir Developer Portal <https://develop.purpleair.com/>`_ or email
+``contact@purpleair.com``). Local LAN sensors queried via ``PurpleAirLocalAPI``
+do not require an API key.
 
 ------------------------------------------------------------------------------
 
@@ -69,33 +72,33 @@ Returns all available PurpleAir measurements as Matter clusters:
    * - PurpleAir field
      - Matter cluster
      - Attribute
-   * - `pm2.5`
+   * - ``pm2.5``
      - Air Quality (0x005D)
-     - `measuredValue` (µg/m³ ×100)
-   * - `pm1.0`
+     - ``measuredValue`` (µg/m³ ×100)
+   * - ``pm1.0``
      - Air Quality (0x005D)
-     - `pm1Density` (µg/m³ ×100)
-   * - `pm10.0`
+     - ``pm1Density`` (µg/m³ ×100)
+   * - ``pm10.0``
      - Air Quality (0x005D)
-     - `pm10Density` (µg/m³ ×100)
-   * - `voc`
+     - ``pm10Density`` (µg/m³ ×100)
+   * - ``voc``
      - Air Quality (0x005D)
-     - `vocDensity` (µg/m³ ×100)
+     - ``vocDensity`` (µg/m³ ×100)
    * - *(computed)*
      - Air Quality (0x005D)
-     - `airQuality` enum
+     - ``airQuality`` enum
    * - *(computed)*
      - Air Quality (0x005D)
-     - `aqiRating` enum
-   * - `temperature` °F
+     - ``aqiRating`` enum
+   * - ``temperature`` °F
      - Temperature (0x0402)
-     - `measuredValue` (°C ×100)
-   * - `humidity` %
+     - ``measuredValue`` (°C ×100)
+   * - ``humidity`` %
      - Humidity (0x0405)
-     - `measuredValue` (% ×100)
-   * - `pressure` PSI
+     - ``measuredValue`` (% ×100)
+   * - ``pressure`` PSI
      - Pressure (0x0403)
-     - `measuredValue` (kPa ×10)
+     - ``measuredValue`` (kPa ×10)
 
 
 Matter Device Type: **0x002D** (Air Quality Sensor)
@@ -157,7 +160,7 @@ AQI → Matter Rating Mapping
 
    * - AQI Range
      - EPA Category
-     - Matter `airQuality`
+     - Matter ``airQuality``
    * - 0–50
      - Good
      - Excellent (1)
@@ -194,13 +197,13 @@ complexity. This module encodes values as:
    * - Type
      - Formula
    * - Temperature
-     - `round(°C × 100)`
+     - ``round(°C × 100)``
    * - Humidity
-     - `round(% × 100)`
+     - ``round(% × 100)``
    * - Pressure
-     - `round(kPa × 10)`
+     - ``round(kPa × 10)``
    * - PM / VOC density
-     - `round(µg/m³ × 100)`
+     - ``round(µg/m³ × 100)``
 
 
 Raw floating-point values are preserved in ``clusters[*]._raw_*`` fields for
