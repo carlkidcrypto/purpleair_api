@@ -5,6 +5,8 @@ Copyright 2023 carlkidcrypto, All rights reserved.
 """
 
 import unittest
+from types import SimpleNamespace
+from unittest.mock import patch
 import requests_mock
 import sys
 
@@ -300,6 +302,28 @@ class AsyncPurpleAirLocalAPITest(unittest.IsolatedAsyncioTestCase):
         with self.assertRaises(PurpleAirDeviceOfflineError):
             await client_live.get_reading(live=True)
         self.assertEqual(len(session_live.calls), 1)
+
+    async def test_aiohttp_present_and_absent_branches(self):
+        class _FakeClientError(Exception):
+            pass
+
+        fake_aiohttp = SimpleNamespace(
+            ClientError=_FakeClientError,
+            ClientTimeout=lambda total: ("timeout", total),
+        )
+        with patch("purpleair_api.PurpleAirLocalAPI._aiohttp", fake_aiohttp):
+            session = _FakeSession([_FakeResponse(exc_on_enter=_FakeClientError("x"))])
+            client = AsyncPurpleAirLocalAPI("192.168.1.2", session, timeout=3.0)
+            self.assertEqual(client._timeout, ("timeout", 3.0))
+            with self.assertRaises(PurpleAirDeviceOfflineError):
+                await client.get_reading(live=True)
+
+        with patch("purpleair_api.PurpleAirLocalAPI._aiohttp", None):
+            session = _FakeSession([_FakeResponse(exc_on_enter=OSError("down"))])
+            client = AsyncPurpleAirLocalAPI("192.168.1.2", session, timeout=3.0)
+            self.assertEqual(client._timeout, 3.0)
+            with self.assertRaises(PurpleAirDeviceOfflineError):
+                await client.get_reading(live=True)
 
 
 if __name__ == "__main__":

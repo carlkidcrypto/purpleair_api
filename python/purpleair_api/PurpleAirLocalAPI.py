@@ -94,7 +94,7 @@ def _network_error_types() -> tuple[type[BaseException], ...]:
     """Return the exception classes treated as transient network/connection errors."""
     if _aiohttp is not None:
         return (_aiohttp.ClientError, OSError)
-    return (OSError,)  # pragma: no cover
+    return (OSError,)
 
 
 class AsyncPurpleAirLocalAPI:
