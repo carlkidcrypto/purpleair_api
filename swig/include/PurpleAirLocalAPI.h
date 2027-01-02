@@ -28,10 +28,15 @@ public:
      * @brief Build the local sensor JSON endpoint URL for a host.
      * @param host IPv4 address, hostname, host:port, or reverse-proxy prefix
      * @param live When true, append ?live=true for the raw latest reading
-     * @return std::string Fully formatted http://<host>/json[?live=true] URL
+     * @param use_https When true, use HTTPS (e.g. for a local TLS reverse proxy);
+     *                  defaults to false because PurpleAir LAN hardware only serves HTTP.
+     * @return std::string Fully formatted URL
      * @throws PurpleAirAPIError If host is empty or whitespace-only
      */
-    static std::string build_local_sensor_url(const std::string& host, bool live = false);
+    static std::string build_local_sensor_url(
+        const std::string& host,
+        bool live = false,
+        bool use_https = false);
 
     /**
      * @brief Replace invalid UTF-8 byte sequences with U+FFFD (EF BF BD).

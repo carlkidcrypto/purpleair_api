@@ -91,15 +91,18 @@ std::string fetch_local_once(const std::string& host, bool live, double timeout_
 PurpleAirLocalAPI::PurpleAirLocalAPI(const std::vector<std::string>& ipv4_address_list)
     : _ipv4_address_list(ipv4_address_list) {}
 
-std::string PurpleAirLocalAPI::build_local_sensor_url(const std::string& host, bool live) {
+std::string PurpleAirLocalAPI::build_local_sensor_url(
+    const std::string& host,
+    bool live,
+    bool use_https) {
     const std::string trimmed = trim_whitespace(host);
     if (trimmed.empty()) {
         throw PurpleAirAPIError("Must provide a non-empty host string");
     }
     // Local PurpleAir sensors are embedded IoT devices on private LAN subnets that only
-    // expose an unencrypted HTTP daemon (http://<host>/json). Hardware does not support TLS.
-    // codeql [cpp/non-https-url]
-    std::string url = "http://" + trimmed + "/json";
+    // expose an unencrypted HTTP daemon (<host>/json) unless placed behind a TLS proxy.
+    const std::string scheme = use_https ? "https" : "http";
+    std::string url = scheme + "://" + trimmed + "/json";
     if (live) {
         url += "?live=true";
     }
