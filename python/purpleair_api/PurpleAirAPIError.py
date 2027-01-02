@@ -30,3 +30,15 @@ class PurpleAirDeviceOfflineError(PurpleAirDeviceError):
     """
     Custom Exception raised when a PurpleAir device/sensor is offline or unreachable on the network.
     """
+
+
+class PurpleAirDeviceTimeoutError(PurpleAirDeviceError):
+    """
+    Custom Exception raised when a PurpleAir device/sensor does not respond within the request timeout.
+    """
+
+
+class PurpleAirDeviceInvalidResponseError(PurpleAirDeviceError):
+    """
+    Custom Exception raised when a PurpleAir device/sensor returns an HTTP error status or invalid JSON payload.
+    """
