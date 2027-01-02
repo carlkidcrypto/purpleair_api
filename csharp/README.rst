@@ -28,7 +28,9 @@ From the repository root:
    ninja -C builddir
 
 This runs SWIG to generate the C# bindings and wrapper code, then compiles
-the C++ code into ``libpurpleairapi.so``.
+the C++ code into the platform shared library (``libpurpleairapi.so`` on
+Linux, ``libpurpleairapi.dylib`` on macOS, or ``purpleairapi.dll`` without
+the ``lib`` prefix on Windows).
 
 Build the C# project
 ~~~~~~~~~~~~~~~~~~~~~
@@ -63,10 +65,11 @@ Usage
 
 .. code-block:: csharp
 
+   using System;
    using PurpleAirAPI;
 
-   // Create API instance
-   var api = new PurpleAirReadAPI("your_api_read_key");
+   // Create API instance (disposed automatically at end of scope)
+   using var api = new PurpleAirReadAPI("your_api_read_key");
 
    // Request sensor data
    string result = api.request_sensor_data(1234);
