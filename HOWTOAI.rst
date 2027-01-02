@@ -166,9 +166,11 @@ Quick Setup
     # or
     .\venv\Scripts\Activate.ps1  # Windows PowerShell
     
-    # Install dependencies
+    # Install dependencies and local package in editable mode
     pip install --upgrade pip wheel setuptools
-    pip install black coverage requests_mock
+    pip install black
+    pip install -r python/tests/requirements.txt
+    pip install -e python/
     pip install -r sphinx_docs_build/requirements.txt
 
 
@@ -224,8 +226,8 @@ Configure your AI tool to follow project standards:
     - Follow Black formatting (line-length=88, target py311-py315)
     - Use try/except blocks with proper exception propagation
     - Avoid bare except clauses and sys.exit() in library code
-    - Run tests with: cd python/tests && coverage run -m unittest
-    - Build docs with: cd sphinx_docs_build && make html
+    - Run tests with: pytest python/tests/
+    - Build docs with: cd sphinx_docs_build && SPHINXOPTS="-W" make html
     - Python version support: 3.11, 3.12, 3.13, 3.14, 3.15
 
 
@@ -343,14 +345,12 @@ Example 1: Understanding How to Add a New API Endpoint
     # Format with Black
     python -m black python/
     
-    # Run tests
-    cd python/tests
-    coverage run -m unittest
-    coverage report
+    # Run tests with coverage
+    pytest -v --cov=purpleair_api --cov-report=term-missing python/tests/
     
     # Build docs
-    cd ../../sphinx_docs_build
-    make html
+    cd sphinx_docs_build
+    SPHINXOPTS="-W" make html
 
 
 Example 2: Fixing a Python Exception
@@ -399,10 +399,10 @@ Example 2: Fixing a Python Exception
     python -m black python/
     
     # Run specific test
-    cd python && python -m unittest tests.test_purpleair_read_api.TestClassName.test_method
+    pytest python/tests/test_purpleair_read_api.py -k test_method
     
     # Run all tests
-    cd python/tests && coverage run -m unittest
+    pytest python/tests/
 
 
 Example 3: Adding a Helper Function
@@ -448,11 +448,9 @@ Example 3: Adding a Helper Function
     # Format code
     python -m black python/
     
-    # Run tests
-    cd python/tests
-    coverage run -m unittest test_purpleair_api_helpers
-    coverage report
+    # Run tests with coverage
+    pytest -v --cov=purpleair_api --cov-report=term-missing python/tests/test_purpleair_api_helpers.py
     
     # Update docs if needed
-    cd ../../sphinx_docs_build
-    make html
+    cd sphinx_docs_build
+    SPHINXOPTS="-W" make html

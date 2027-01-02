@@ -59,6 +59,8 @@ After building, import the package in your Go code:
 
    func main() {
        api := purpleairapi.NewPurpleAirReadAPI("your-read-key")
+       defer purpleairapi.DeletePurpleAirReadAPI(api)
+
        data := api.Request_sensor_data(12345, "", "")
        fmt.Println(data)
    }

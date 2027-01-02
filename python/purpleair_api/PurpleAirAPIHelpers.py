@@ -21,8 +21,8 @@ from json import loads
 def debug_log(debug_msg_string):
     """
     A helper function to print out
-    debug messages only if DEBUG is defined as True in
-    'PurpleAirAPIConstants.py'. Messages will be the color
+    debug messages only if ``PRINT_DEBUG_MSGS`` is ``True`` in
+    ``PurpleAirAPIConstants.py``. Messages will be the color
     red.
 
     :param str debug_msg_string: The debug message string

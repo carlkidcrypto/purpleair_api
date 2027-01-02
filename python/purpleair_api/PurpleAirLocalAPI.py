@@ -44,8 +44,10 @@ class PurpleAirLocalAPI:
 
     def __init__(self, ipv4_address_list=None):
         """
-        :param list ipv4_address_list: A list of strings with valid IPv4 addresses for your
-                                       sensors. The addresses do not need a CIDR prefix.
+        :param list[str] ipv4_address_list: A list of strings with valid IPv4 addresses for your
+                                            sensors. The addresses do not need a CIDR prefix.
+        :raises PurpleAirAPIError: If ``ipv4_address_list`` is ``None``, is not a ``list``, or
+                                   contains an empty address or an address longer than 15 characters.
         """
         # Create the base API request string for local networks.
         error_msg = (
@@ -73,7 +75,8 @@ class PurpleAirLocalAPI:
         """
         A method to request data from one or more local sensors. Each sensor must be accessible on the local network.
 
-        :return dict: A dictionary mapping each IPv4 address to its sensor data payload.
+        :return dict: A dictionary mapping each IPv4 address string to its sensor data payload
+                      (even when initialized with a single IPv4 address).
         :raises PurpleAirDeviceOfflineError: If a sensor is offline or unreachable on the network.
         """
 
